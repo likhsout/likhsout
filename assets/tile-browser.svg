@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<defs>
+  <linearGradient id="bg_tl_browser" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#060810"/>
+    <stop offset="0.5" stop-color="#090d18"/>
+    <stop offset="1" stop-color="#05070e"/>
+  </linearGradient>
+  <linearGradient id="heroGrad_tl_browser" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b5cf6"/>
+    <stop offset="1" stop-color="#38bdf8"/>
+  </linearGradient>
+  <linearGradient id="borderGrad_tl_browser" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.8"/>
+    <stop offset="0.4" stop-color="#1e293b" stop-opacity="0.6"/>
+    <stop offset="1" stop-color="#38bdf8" stop-opacity="0.8"/>
+  </linearGradient>
+  <linearGradient id="accentGrad_tl_browser" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b5cf6"/>
+    <stop offset="0.5" stop-color="#38bdf8"/>
+    <stop offset="1" stop-color="#3ddc84"/>
+  </linearGradient>
+  <pattern id="grid_tl_browser" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#121d30" stroke-width="0.75" stroke-opacity="0.45"/>
+    <circle cx="0" cy="0" r="0.8" fill="#38bdf8" fill-opacity="0.35"/>
+  </pattern>
+  <pattern id="scanlines_tl_browser" width="100" height="4" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-opacity="0.18" stroke-width="1.2"/>
+  </pattern>
+  <filter id="glowBloom_tl_browser" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="6" result="blur1"/>
+    <feGaussianBlur stdDeviation="2" result="blur2"/>
+    <feMerge>
+      <feMergeNode in="blur1"/>
+      <feMergeNode in="blur2"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  <filter id="glowAmbient_tl_browser" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10" result="blur"/>
+  </filter>
+  <filter id="glowSubtle_tl_browser" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+<rect width="320" height="200" rx="12" fill="url(#bg_tl_browser)"/>
+<rect width="320" height="200" rx="12" fill="url(#grid_tl_browser)" opacity="0.85"/>
+<ellipse cx="160" cy="0" rx="160" ry="60" fill="#8b5cf6" opacity="0.12" filter="url(#glowAmbient_tl_browser)"/>
+<ellipse cx="240" cy="0" rx="106" ry="45" fill="#38bdf8" opacity="0.10" filter="url(#glowAmbient_tl_browser)"/>
+<rect width="320" height="200" rx="12" fill="url(#scanlines_tl_browser)" pointer-events="none"/>
+<rect x="0.5" y="0.5" width="319" height="199" rx="12" fill="none" stroke="#1e293b" stroke-width="1"/>
+<g transform="translate(18, 18)">
+  <rect width="121.5" height="20" rx="5" fill="#0d1424" stroke="#8b5cf6" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="10" cy="10" r="2" fill="#8b5cf6"/>
+  <text x="18" y="14" fill="#8b5cf6" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700">PRIVACY BROWSER</text>
+  <g transform="translate(244,0)">
+  <rect width="38" height="38" rx="10" fill="#0d1424" stroke="#8b5cf6" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="19.0" cy="19.0" r="15.2" fill="#8b5cf6" opacity="0.12"/>
+  <rect width="38" height="38" rx="10" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.3">
+    <animate attributeName="opacity" values="0.2;0.65;0.2" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="19.0" cy="19.0" r="7.5" fill="none" stroke="#8b5cf6" stroke-width="1.8"/>
+  <ellipse cx="19.0" cy="19.0" rx="3.5" ry="7.5" fill="none" stroke="#8b5cf6" stroke-width="1.2"/>
+  <line x1="11.5" y1="19.0" x2="26.5" y2="19.0" stroke="#8b5cf6" stroke-width="1.2"/>
+</g>
+  <text x="0" y="52" fill="#f8fafc" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="800">Lightweight Browser</text>
+  <text x="0" y="74" fill="#cbd5e1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Tiny, fast privacy-first Android browser with zero telemetry.</text>
+  <g transform="translate(0, 102)">
+    <rect x="0" y="0" width="55.0" height="18" rx="4" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="27.5" y="13" fill="#64748b" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="9" text-anchor="middle">Kotlin</text>
+    <rect x="60.0" y="0" width="81.0" height="18" rx="4" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="100.5" y="13" fill="#64748b" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="9" text-anchor="middle">Compose M3</text>
+    <rect x="146.0" y="0" width="81.0" height="18" rx="4" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="186.5" y="13" fill="#64748b" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="9" text-anchor="middle">Coroutines</text>
+  </g>
+  <line x1="0" y1="136" x2="284" y2="136" stroke="#1e293b" stroke-width="1"/>
+  <g transform="translate(0, 156)" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace">
+    <text x="0" y="0" fill="#64748b" font-size="9.5">● Active</text>
+    <text x="284" y="0" text-anchor="end" fill="#8b5cf6" font-size="10.5" font-weight="700">VIEW REPO →</text>
+  </g>
+</g>
+</svg>

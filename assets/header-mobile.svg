@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
+<defs>
+  <linearGradient id="bg_hdrm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#060810"/>
+    <stop offset="0.5" stop-color="#090d18"/>
+    <stop offset="1" stop-color="#05070e"/>
+  </linearGradient>
+  <linearGradient id="heroGrad_hdrm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b5cf6"/>
+    <stop offset="1" stop-color="#38bdf8"/>
+  </linearGradient>
+  <linearGradient id="borderGrad_hdrm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.8"/>
+    <stop offset="0.4" stop-color="#1e293b" stop-opacity="0.6"/>
+    <stop offset="1" stop-color="#38bdf8" stop-opacity="0.8"/>
+  </linearGradient>
+  <linearGradient id="accentGrad_hdrm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b5cf6"/>
+    <stop offset="0.5" stop-color="#38bdf8"/>
+    <stop offset="1" stop-color="#3ddc84"/>
+  </linearGradient>
+  <pattern id="grid_hdrm" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#121d30" stroke-width="0.75" stroke-opacity="0.45"/>
+    <circle cx="0" cy="0" r="0.8" fill="#38bdf8" fill-opacity="0.35"/>
+  </pattern>
+  <pattern id="scanlines_hdrm" width="100" height="4" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-opacity="0.18" stroke-width="1.2"/>
+  </pattern>
+  <filter id="glowBloom_hdrm" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="6" result="blur1"/>
+    <feGaussianBlur stdDeviation="2" result="blur2"/>
+    <feMerge>
+      <feMergeNode in="blur1"/>
+      <feMergeNode in="blur2"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  <filter id="glowAmbient_hdrm" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="10" result="blur"/>
+  </filter>
+  <filter id="glowSubtle_hdrm" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+<rect width="600" height="510" rx="16" fill="url(#bg_hdrm)"/>
+<rect width="600" height="510" rx="16" fill="url(#grid_hdrm)" opacity="0.85"/>
+<ellipse cx="300" cy="0" rx="300" ry="60" fill="#8b5cf6" opacity="0.12" filter="url(#glowAmbient_hdrm)"/>
+<ellipse cx="450" cy="0" rx="200" ry="45" fill="#38bdf8" opacity="0.10" filter="url(#glowAmbient_hdrm)"/>
+<rect width="600" height="510" rx="16" fill="url(#scanlines_hdrm)" pointer-events="none"/>
+<rect x="0.5" y="0.5" width="599" height="509" rx="16" fill="none" stroke="#1e293b" stroke-width="1"/>
+<g transform="translate(20, 20)">
+  <rect width="560" height="230" rx="14" fill="#090d16" stroke="#1e293b" stroke-width="1.2"/>
+  <rect width="560" height="230" rx="14" fill="none" stroke="url(#borderGrad_hdrm)" stroke-width="1.2" opacity="0.8"/>
+  <path d="M 4 8 H 12 M 8 4 V 12" stroke="#38bdf8" stroke-width="1" opacity="0.6"/>
+<path d="M 548 8 H 556 M 552 4 V 12" stroke="#38bdf8" stroke-width="1" opacity="0.6"/>
+<path d="M 4 222 H 12 M 8 218 V 226" stroke="#38bdf8" stroke-width="1" opacity="0.6"/>
+<path d="M 548 222 H 556 M 552 218 V 226" stroke="#38bdf8" stroke-width="1" opacity="0.6"/>
+  <g transform="translate(20, 18)">
+    <rect width="110" height="22" rx="6" fill="#0d1424" stroke="#8b5cf6" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="55" y="15" fill="#cbd5e1" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" text-anchor="middle">SYS.ID // <tspan fill="#f59e0b">DEV</tspan></text>
+    <g transform="translate(360, 0)">
+      <rect width="160" height="22" rx="6" fill="#0d1424" stroke="#10b981" stroke-opacity="0.4" stroke-width="1"/>
+      <circle cx="18" cy="11" r="3.5" fill="#3ddc84">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="28" y="15" fill="#3ddc84" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700">DHAKA [ONLINE]</text>
+    </g>
+  </g>
+  <g transform="translate(280, 102)">
+    <text x="0" y="0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="50" font-weight="800" letter-spacing="10" fill="#8b5cf6" opacity="0.5" filter="url(#glowBloom_hdrm)">
+      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="4s" repeatCount="indefinite"/>
+      LIKHON
+    </text>
+    <text x="0" y="0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="50" font-weight="800" letter-spacing="10" fill="#f8fafc">
+      LIKHON
+    </text>
+  </g>
+  <text x="280" y="132" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="3" fill="#f59e0b">FULL-STACK SYSTEMS &amp; INTERFACE</text>
+  <line x1="30" y1="152" x2="530" y2="152" stroke="#1e293b" stroke-width="1"/>
+  <g transform="translate(30, 178)" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="11">
+    <text x="0" y="0" fill="#64748b">&gt; focus:</text>
+    <text x="68" y="0" fill="#38bdf8">offline-first · zero-bloat · automations</text>
+    <text x="0" y="24" fill="#64748b">&gt; stack:</text>
+    <text x="68" y="24" fill="#f8fafc">Python · Flutter · Kotlin · Compose · TS</text>
+  </g>
+</g>
+<g transform="translate(20, 266)">
+  <rect width="560" height="224" rx="14" fill="#090d16" stroke="#1e293b" stroke-width="1.2"/>
+  <rect width="560" height="30" rx="14" fill="#0d1424"/>
+  <rect y="18" width="560" height="12" fill="#0d1424"/>
+  <line x1="0" y1="30" x2="560" y2="30" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="18" cy="15" r="4.5" fill="#ef4444"/>
+  <circle cx="32" cy="15" r="4.5" fill="#f59e0b"/>
+  <circle cx="46" cy="15" r="4.5" fill="#10b981"/>
+  <text x="280" y="19" fill="#64748b" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">terminal ~ likhon@mobile-box</text>
+  <g font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">
+    <text x="20" y="58" fill="#10b981" font-weight="700">$</text>
+    <text x="36" y="58" fill="#f8fafc">python3 -m diu_scrapper --parse</text>
+    <text x="20" y="86" fill="#8b5cf6">&gt; Parsed 42 schedule sheets to JSON</text>
+    <text x="20" y="112" fill="#10b981" font-weight="700">[ OK ]</text>
+    <text x="62" y="112" fill="#cbd5e1">1,420 class slots structured (0.04s)</text>
+    <text x="20" y="138" fill="#38bdf8">&gt; Watcher &amp; CashBook runtimes active</text>
+    <text x="20" y="164" fill="#10b981" font-weight="700">[ READY ]</text>
+    <text x="82" y="164" fill="#3ddc84">All systems operational</text>
+    <text x="20" y="196" fill="#8b5cf6">likhon@dev</text>
+    <text x="88" y="196" fill="#10b981" font-weight="700"> $</text>
+    <text x="106" y="196" fill="#f8fafc">git push origin main</text>
+    <rect x="254" y="185" width="6" height="13" fill="#10b981">
+      <animate attributeName="opacity" values="1;0;1" dur="0.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</g>
+</svg>

@@ -1,195 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
-  <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="bg_m" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#080c14"/>
-      <stop offset="50%" stop-color="#0b101b"/>
-      <stop offset="100%" stop-color="#05080f"/>
-    </linearGradient>
-
-    <!-- Neon Gradients -->
-    <linearGradient id="neonPurple_m" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8b5cf6"/>
-      <stop offset="50%" stop-color="#d946ef"/>
-      <stop offset="100%" stop-color="#6366f1"/>
-    </linearGradient>
-
-    <linearGradient id="neonCore_m" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="40%" stop-color="#f5f3ff"/>
-      <stop offset="100%" stop-color="#e0e7ff"/>
-    </linearGradient>
-
-    <linearGradient id="sweepGleam_m" x1="-100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.9"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="70%" stop-color="#c084fc" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-100%;150%" dur="3.5s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;250%" dur="3.5s" repeatCount="indefinite"/>
-    </linearGradient>
-
-    <!-- Neon Glow Filters -->
-    <filter id="glowWide_m" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur1"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur2"/>
-      <feMerge>
-        <feMergeNode in="blur1"/>
-        <feMergeNode in="blur2"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <filter id="glowSoft_m" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-
-  <!-- Outer Card Frame -->
-  <rect x="1" y="1" width="598" height="508" rx="16" fill="url(#bg_m)" stroke="#1e293b" stroke-width="1.5"/>
-
-  <!-- Top Ambient Glow Aura Box -->
-  <rect x="25" y="25" width="550" height="135" rx="14" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
-  <rect x="25" y="25" width="550" height="135" rx="14" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.35" filter="url(#glowSoft_m)">
-    <animate attributeName="opacity" values="0.2;0.5;0.25;0.6;0.2" dur="4s" repeatCount="indefinite"/>
-  </rect>
-
-  <!-- Top Hero Header: Badges and Animated Neon LIKHON -->
-  <g transform="translate(45, 45)">
-    <!-- Badges -->
-    <g>
-      <rect width="86" height="22" rx="11" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="1"/>
-      <text x="43" y="15" fill="#c084fc" font-family="'SF Mono', Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle">
-        &#x2039; ACTIVE
-      </text>
-
-      <g transform="translate(96, 0)">
-        <rect width="112" height="22" rx="11" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
-        <circle cx="14" cy="11" r="3" fill="#10b981" filter="url(#glowSoft_m)">
-          <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
-        </circle>
-        <text x="62" y="15" fill="#34d399" font-family="'SF Mono', Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle">
-          BANGLADESH
-        </text>
-      </g>
-    </g>
-
-    <!-- Animated Neon Sign LIKHON (Mobile) -->
-    <g transform="translate(0, 68)">
-      <!-- Wide Aura -->
-      <text x="0" y="0" fill="#9333ea" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" letter-spacing="3" filter="url(#glowWide_m)">
-        <animate attributeName="opacity"
-                 values="0.85;0.65;0.95;0.7;0.85;0.95;0.25;0.95;0.88;0.7;0.85"
-                 keyTimes="0;0.18;0.35;0.5;0.65;0.75;0.77;0.8;0.88;0.94;1"
-                 dur="6s"
-                 repeatCount="indefinite"/>
-        LIKHON
-      </text>
-      <!-- Radiant Tube Bloom -->
-      <text x="0" y="0" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" letter-spacing="3" filter="url(#glowSoft_m)">
-        <animate attributeName="opacity"
-                 values="0.95;0.8;1;0.85;0.95;1;0.35;1;0.95;0.85;0.95"
-                 keyTimes="0;0.18;0.35;0.5;0.65;0.75;0.77;0.8;0.88;0.94;1"
-                 dur="6s"
-                 repeatCount="indefinite"/>
-        LIKHON
-      </text>
-      <!-- Tube Core -->
-      <text x="0" y="0" fill="url(#neonCore_m)" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" letter-spacing="3">
-        <animate attributeName="opacity"
-                 values="1;0.92;1;0.9;1;0.98;0.45;1;0.96;0.92;1"
-                 keyTimes="0;0.18;0.35;0.5;0.65;0.75;0.77;0.8;0.88;0.94;1"
-                 dur="6s"
-                 repeatCount="indefinite"/>
-        LIKHON
-      </text>
-      <!-- Shimmer Gleam -->
-      <text x="0" y="0" fill="url(#sweepGleam_m)" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" letter-spacing="3">
-        LIKHON
-      </text>
-      <!-- Subtitle -->
-      <text x="2" y="26" fill="#38bdf8" font-family="'SF Mono', Consolas, monospace" font-size="12" font-weight="600">
-        @likhsout · Developer &amp; Builder
-      </text>
-    </g>
-  </g>
-
-  <!-- Mobile Animated Terminal Window -->
-  <g transform="translate(25, 180)">
-    <rect width="550" height="305" rx="12" fill="#090d16" stroke="#1e293b" stroke-width="1.5"/>
-    <rect width="550" height="34" rx="12" fill="#111827"/>
-    <rect y="22" width="550" height="12" fill="#111827"/>
-    <circle cx="22" cy="17" r="5" fill="#ef4444"/>
-    <circle cx="38" cy="17" r="5" fill="#f59e0b"/>
-    <circle cx="54" cy="17" r="5" fill="#10b981"/>
-    <text x="275" y="21" fill="#94a3b8" font-family="'SF Mono', Consolas, monospace" font-size="11" text-anchor="middle">bash ~ likhon@automation-box</text>
-
-    <!-- Terminal Lines Stream -->
-    <g font-family="'SF Mono', Consolas, monospace" font-size="12">
-      <!-- Cmd 1 -->
-      <g>
-        <clipPath id="clipMCmd1">
-          <rect x="20" y="46" width="0" height="24">
-            <animate attributeName="width" values="0; 0; 350; 350; 350; 0" keyTimes="0; 0.02; 0.16; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-          </rect>
-        </clipPath>
-        <text x="20" y="62" fill="#3ddc84" font-weight="bold">$</text>
-        <g clip-path="url(#clipMCmd1)">
-          <text x="35" y="62" fill="#f1f5f9">python3 -m diu_scrapper --parse</text>
-        </g>
-      </g>
-
-      <!-- Logs -->
-      <g opacity="0">
-        <animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.18; 0.19; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-        <text x="20" y="86" fill="#a78bfa">&gt; Reading workbook: 3 sheets parsed</text>
-      </g>
-      <g opacity="0">
-        <animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.25; 0.26; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-        <text x="20" y="110" fill="#38bdf8">&gt; 1,420 class periods structured to JSON</text>
-      </g>
-      <g opacity="0">
-        <animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.31; 0.32; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-        <text x="20" y="134" fill="#3ddc84" font-weight="bold">[ OK ]</text>
-        <text x="65" y="134" fill="#cbd5e1">Pipeline complete · Zero errors</text>
-      </g>
-
-      <!-- Cmd 2 -->
-      <g opacity="0">
-        <animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.35; 0.36; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-        <clipPath id="clipMCmd2">
-          <rect x="20" y="150" width="0" height="24">
-            <animate attributeName="width" values="0; 0; 250; 250; 250; 0" keyTimes="0; 0.37; 0.48; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-          </rect>
-        </clipPath>
-        <text x="20" y="166" fill="#3ddc84" font-weight="bold">$</text>
-        <g clip-path="url(#clipMCmd2)">
-          <text x="35" y="166" fill="#f1f5f9">flutter build apk --release</text>
-        </g>
-      </g>
-
-      <g opacity="0">
-        <animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.50; 0.51; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-        <text x="20" y="190" fill="#93c5fd">&gt; Compiling Watcher &amp; CashBook</text>
-        <text x="20" y="214" fill="#3ddc84" font-weight="bold">[ OK ]</text>
-        <text x="65" y="214" fill="#34d399">Build complete · Offline-first</text>
-      </g>
-
-      <g opacity="0">
-        <animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.60; 0.61; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
-        <text x="20" y="248" fill="#a78bfa">likhon@dev</text>
-        <text x="100" y="248" fill="#3ddc84" font-weight="bold">$</text>
-        <text x="115" y="248" fill="#f1f5f9">git push origin main</text>
-        <rect x="265" y="236" width="7" height="15" fill="#3ddc84">
-          <animate attributeName="opacity" values="1;0;1" dur="0.8s" repeatCount="indefinite"/>
-        </rect>
-      </g>
-    </g>
-  </g>
-</svg>
+<defs>
+  <linearGradient id="bg_hdm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#05070e"/><stop offset="0.55" stop-color="#070a14"/><stop offset="1" stop-color="#0a0f1e"/>
+  </linearGradient>
+  <linearGradient id="gf_hdm" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.115"/>
+    <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.032"/>
+  </linearGradient>
+  <linearGradient id="gfd_hdm" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#0b1120" stop-opacity="0.86"/>
+    <stop offset="0.5" stop-color="#070b16" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#05070f" stop-opacity="0.93"/>
+  </linearGradient>
+  <linearGradient id="sp_hdm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+    <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.16"/>
+    <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.035"/>
+  </linearGradient>
+  <linearGradient id="th_hdm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="0.2" stop-color="#ffffff" stop-opacity="0.6"/>
+    <stop offset="0.8" stop-color="#ffffff" stop-opacity="0.42"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="bh_hdm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="sh_hdm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="gl_hdm">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.15"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orbhdm_0">
+    <stop offset="0" stop-color="#a78bfa" stop-opacity="0.32"/>
+    <stop offset="0.65" stop-color="#a78bfa" stop-opacity="0.128"/>
+    <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orbhdm_1">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity="0.2"/>
+    <stop offset="0.65" stop-color="#38bdf8" stop-opacity="0.080"/>
+    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orbhdm_2">
+    <stop offset="0" stop-color="#ff6ac1" stop-opacity="0.18"/>
+    <stop offset="0.65" stop-color="#ff6ac1" stop-opacity="0.072"/>
+    <stop offset="1" stop-color="#ff6ac1" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="ds_hdm" x="-25%" y="-30%" width="150%" height="170%">
+    <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#01030a" flood-opacity="0.55"/>
+  </filter>
+  <filter id="dsp_hdm" x="-40%" y="-50%" width="180%" height="220%">
+    <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#01030a" flood-opacity="0.45"/>
+  </filter>
+  <filter id="glo_hdm" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glo2_hdm" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="7" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="aur_hdm" x="-40%" y="-120%" width="180%" height="340%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <linearGradient id="aug_hdm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+    <stop offset="0.35" stop-color="#a78bfa" stop-opacity="0.9"/>
+    <stop offset="0.7" stop-color="#a78bfa" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#ff6ac1" stop-opacity="0"/>
+  </linearGradient>
+<linearGradient id="rail_hdm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#a78bfa"/><stop offset="0.5" stop-color="#ff6ac1"/><stop offset="1" stop-color="#38bdf8"/>
+  </linearGradient>
+  <linearGradient id="ng_hdm" x1="0" y1="0" x2="1" y2="0.3">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#f5f3ff"/><stop offset="1" stop-color="#c7d2fe"/>
+  </linearGradient>
+  <linearGradient id="sweep_hdm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs><clipPath id="clip_hdm"><rect width="600" height="510" rx="24"/></clipPath><g clip-path="url(#clip_hdm)"><rect width="600" height="510" fill="url(#bg_hdm)"/>
+<circle cx="500" cy="60" r="170" fill="url(#orbhdm_0)"><animateTransform attributeName="transform" type="translate" values="0 0; -18 14; 0 0" dur="13s" repeatCount="indefinite"/></circle>
+<circle cx="60" cy="470" r="150" fill="url(#orbhdm_1)"><animateTransform attributeName="transform" type="translate" values="0 0; 16 -12; 0 0" dur="16s" repeatCount="indefinite"/></circle>
+<circle cx="560" cy="440" r="130" fill="url(#orbhdm_2)"><animateTransform attributeName="transform" type="translate" values="0 0; -14 -10; 0 0" dur="18s" repeatCount="indefinite"/></circle>
+<path d="M -60 470 C 140 444, 320 494, 520 462 S 660 444, 700 456" fill="none" stroke="url(#aug_hdm)" stroke-width="46" stroke-linecap="round" filter="url(#aur_hdm)" opacity="0.38"><animate attributeName="opacity" values="0.25;0.5;0.25" dur="16s" repeatCount="indefinite"/></path></g><clipPath id="cp_hdm_frame"><rect x="1" y="1" width="598" height="508" rx="24"/></clipPath>
+<rect x="1" y="1" width="598" height="508" rx="24" fill="url(#gf_hdm)" stroke="url(#sp_hdm)" stroke-width="1.4" filter="url(#ds_hdm)"/>
+<rect x="17" y="2.5" width="566" height="1.6" rx="0.8" fill="url(#th_hdm)"/>
+<rect x="23" y="505.5" width="554" height="1.6" rx="0.8" fill="url(#bh_hdm)"/>
+<g clip-path="url(#cp_hdm_frame)"><g transform="skewX(-14)"><rect x="-190" y="-60" width="170" height="628" fill="url(#sh_hdm)"><animateTransform attributeName="transform" type="translate" values="0 0; 1018 0" dur="7s" repeatCount="indefinite"/></rect></g></g><clipPath id="cp_hdm_hero"><rect x="25" y="25" width="550" height="135" rx="16"/></clipPath>
+<rect x="25" y="25" width="550" height="135" rx="16" fill="url(#gf_hdm)" stroke="url(#sp_hdm)" stroke-width="1.4" filter="url(#ds_hdm)"/>
+<rect x="41" y="26.5" width="518" height="1.6" rx="0.8" fill="url(#th_hdm)"/>
+<rect x="47" y="156.5" width="506" height="1.6" rx="0.8" fill="url(#bh_hdm)"/>
+<ellipse cx="157" cy="33" rx="187" ry="46" fill="url(#gl_hdm)" clip-path="url(#cp_hdm_hero)"/>
+<rect x="25.75" y="25.75" width="548.5" height="133.5" rx="16" fill="none" stroke="#a78bfa" stroke-width="1.3" opacity="0.35"><animate attributeName="opacity" values="0.22;0.55;0.22" dur="4.2s" repeatCount="indefinite"/></rect>
+<g clip-path="url(#cp_hdm_hero)"><g transform="skewX(-14)"><rect x="-190" y="-60" width="170" height="255" fill="url(#sh_hdm)"><animateTransform attributeName="transform" type="translate" values="0 0; 970 0" dur="7s" repeatCount="indefinite"/></rect></g></g><rect x="45" y="45" width="86" height="22" rx="11" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.55" filter="url(#dsp_hdm)"/><text x="88" y="60" fill="#c4b5fd" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle">‹ ACTIVE</text><rect x="141" y="45" width="112" height="22" rx="11" fill="#3ddc84" fill-opacity="0.14" stroke="#3ddc84" stroke-opacity="0.55" filter="url(#dsp_hdm)"/><circle cx="155" cy="56" r="3" fill="#3ddc84" filter="url(#glo_hdm)"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle><text x="203" y="60" fill="#6ee7b7" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle">BANGLADESH</text><text x="45" y="116" fill="#8b5cf6" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="3" filter="url(#glo2_hdm)"><animate attributeName="opacity" values="0.55;0.85;0.6;0.8;0.55" dur="5s" repeatCount="indefinite"/>LIKHON</text><text x="45" y="116" fill="#ddd6fe" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="3" filter="url(#glo_hdm)"><animate attributeName="opacity" values="0.9;1;0.92;1;0.9" dur="5s" repeatCount="indefinite"/>LIKHON</text><text x="45" y="116" fill="url(#ng_hdm)" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="3">LIKHON</text><clipPath id="nclip_hdm"><text x="45" y="116" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="3">LIKHON</text></clipPath><g clip-path="url(#nclip_hdm)"><rect x="-55" y="68" width="60" height="60" fill="url(#sweep_hdm)"><animateTransform attributeName="transform" type="translate" values="0 0; 300 0" dur="3.5s" repeatCount="indefinite"/></rect></g><text x="47" y="142" fill="#38bdf8" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">@likhsout · Developer &amp; Builder</text><clipPath id="cp_hdm_term"><rect x="25" y="180" width="550" height="305" rx="16"/></clipPath>
+<rect x="25" y="180" width="550" height="305" rx="16" fill="url(#gfd_hdm)" stroke="url(#sp_hdm)" stroke-width="1.4" filter="url(#ds_hdm)"/>
+<rect x="41" y="181.5" width="518" height="1.6" rx="0.8" fill="url(#th_hdm)"/>
+<rect x="47" y="481.5" width="506" height="1.6" rx="0.8" fill="url(#bh_hdm)"/>
+<g clip-path="url(#cp_hdm_term)"><g transform="skewX(-14)"><rect x="-190" y="-60" width="170" height="425" fill="url(#sh_hdm)"><animateTransform attributeName="transform" type="translate" values="0 0; 970 0" dur="7s" repeatCount="indefinite"/></rect></g></g><path d="M 25 196 Q 25 180 41 180 L 559 180 Q 575 180 575 196 L 575 214 L 25 214 Z" fill="#ffffff" fill-opacity="0.07"/><line x1="25" y1="214" x2="575" y2="214" stroke="#ffffff" stroke-opacity="0.1"/><circle cx="47" cy="197" r="5" fill="#ef4444"/><circle cx="63" cy="197" r="5" fill="#f59e0b"/><circle cx="79" cy="197" r="5" fill="#10b981"/><text x="300" y="201" fill="#9fb0c8" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11" text-anchor="middle">bash ~ likhon@automation-box</text><g transform="translate(25,180)" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12"><g>
+  <clipPath id="clipMCmd1"><rect x="20" y="46" width="0" height="24">
+    <animate attributeName="width" values="0; 0; 350; 350; 350; 0" keyTimes="0; 0.02; 0.16; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
+  </rect></clipPath><text x="20" y="62" fill="#3ddc84" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="bold">$</text><g clip-path="url(#clipMCmd1)"><text x="35" y="62" fill="#f1f5f9" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">python3 -m diu_scrapper --parse</text></g></g><g opacity="0"><animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.18; 0.19; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/><text x="20" y="86" fill="#a78bfa" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">&gt; Reading workbook: 3 sheets parsed</text></g><g opacity="0"><animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.25; 0.26; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/><text x="20" y="110" fill="#38bdf8" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">&gt; 1,420 class periods structured to JSON</text></g><g opacity="0"><animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.31; 0.32; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/><text x="20" y="134" fill="#3ddc84" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="bold">[ OK ]</text><text x="65" y="134" fill="#cbd5e1" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">Pipeline complete · Zero errors</text></g><g opacity="0"><animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.35; 0.36; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
+  <clipPath id="clipMCmd2"><rect x="20" y="150" width="0" height="24">
+    <animate attributeName="width" values="0; 0; 250; 250; 250; 0" keyTimes="0; 0.37; 0.48; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/>
+  </rect></clipPath><text x="20" y="166" fill="#3ddc84" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="bold">$</text><g clip-path="url(#clipMCmd2)"><text x="35" y="166" fill="#f1f5f9" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">flutter build apk --release</text></g></g><g opacity="0"><animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.50; 0.51; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/><text x="20" y="190" fill="#93c5fd" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">&gt; Compiling Watcher &amp; CashBook</text><text x="20" y="214" fill="#3ddc84" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="bold">[ OK ]</text><text x="65" y="214" fill="#6ee7b7" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">Build complete · Offline-first</text></g><g opacity="0"><animate attributeName="opacity" values="0; 0; 1; 1; 1; 0" keyTimes="0; 0.60; 0.61; 0.92; 0.98; 1" dur="12s" repeatCount="indefinite"/><text x="20" y="248" fill="#a78bfa" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">likhon@dev</text><text x="100" y="248" fill="#3ddc84" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="bold">$</text><text x="115" y="248" fill="#f1f5f9" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="12">git push origin main</text></g><rect x="265" y="236" width="7" height="15" fill="#3ddc84"><animate attributeName="opacity" values="1;0;1" dur="0.8s" repeatCount="indefinite"/></rect></g></svg>

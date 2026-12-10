@@ -1,49 +1,101 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
-  <defs>
-    <linearGradient id="cbg_bm" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#080c12"/>
-    </linearGradient>
-  </defs>
-
-  <rect x="1" y="1" width="598" height="378" rx="16" fill="url(#cbg_bm)" stroke="#30363d" stroke-width="1.5"/>
-
-  <g transform="translate(30, 30)">
-    <rect width="145" height="24" rx="12" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.4"/>
-    <text x="72" y="16" fill="#38bdf8" font-family="'SF Mono', Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle">★ FLAGSHIP PROJECT</text>
-
-    <text x="0" y="66" fill="#f0f6fc" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800">Lightweight Browser</text>
-
-    <text x="0" y="100" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="13">
-      <tspan x="0" dy="0">Fast, privacy-first Android browser built with Kotlin &amp; Compose.</tspan>
-      <tspan x="0" dy="20">Features profile isolation, ad &amp; tracker blocking, and M3 design.</tspan>
-    </text>
-
-    <!-- Badges -->
-    <g transform="translate(0, 160)">
-      <rect width="68" height="26" rx="13" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <text x="34" y="17" fill="#d0d7de" font-family="'SF Mono', Consolas, monospace" font-size="11" text-anchor="middle">Kotlin</text>
-
-      <rect x="76" width="135" height="26" rx="13" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <text x="143" y="17" fill="#d0d7de" font-family="'SF Mono', Consolas, monospace" font-size="11" text-anchor="middle">Jetpack Compose</text>
-
-      <rect x="219" width="115" height="26" rx="13" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <text x="276" y="17" fill="#d0d7de" font-family="'SF Mono', Consolas, monospace" font-size="11" text-anchor="middle">Multi-Profile</text>
-
-      <rect x="342" width="130" height="26" rx="13" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <text x="407" y="17" fill="#d0d7de" font-family="'SF Mono', Consolas, monospace" font-size="11" text-anchor="middle">Ad/Tracker Block</text>
-    </g>
-
-    <!-- Metrics -->
-    <g transform="translate(0, 230)" font-family="'SF Mono', Consolas, monospace">
-      <text x="0" y="0" fill="#7d8590" font-size="11">SIZE</text>
-      <text x="0" y="24" fill="#38bdf8" font-size="18" font-weight="700">~2.0 MB</text>
-
-      <text x="120" y="0" fill="#7d8590" font-size="11">RELEASE</text>
-      <text x="120" y="24" fill="#a5b4fc" font-size="18" font-weight="700">v1.0.6</text>
-
-      <text x="240" y="0" fill="#7d8590" font-size="11">PRIVACY</text>
-      <text x="240" y="24" fill="#3ddc84" font-size="18" font-weight="700">Zero Telemetry</text>
-    </g>
-  </g>
-</svg>
+<defs>
+  <linearGradient id="bg_bm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#05070e"/><stop offset="0.55" stop-color="#070a14"/><stop offset="1" stop-color="#0a0f1e"/>
+  </linearGradient>
+  <linearGradient id="gf_bm" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.115"/>
+    <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.032"/>
+  </linearGradient>
+  <linearGradient id="gfd_bm" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#0b1120" stop-opacity="0.86"/>
+    <stop offset="0.5" stop-color="#070b16" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#05070f" stop-opacity="0.93"/>
+  </linearGradient>
+  <linearGradient id="sp_bm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+    <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.16"/>
+    <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.035"/>
+  </linearGradient>
+  <linearGradient id="th_bm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="0.2" stop-color="#ffffff" stop-opacity="0.6"/>
+    <stop offset="0.8" stop-color="#ffffff" stop-opacity="0.42"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="bh_bm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="sh_bm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="gl_bm">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.15"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orbbm_0">
+    <stop offset="0" stop-color="#c084fc" stop-opacity="0.26"/>
+    <stop offset="0.65" stop-color="#c084fc" stop-opacity="0.104"/>
+    <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orbbm_1">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity="0.2"/>
+    <stop offset="0.65" stop-color="#38bdf8" stop-opacity="0.080"/>
+    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="ds_bm" x="-25%" y="-30%" width="150%" height="170%">
+    <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#01030a" flood-opacity="0.55"/>
+  </filter>
+  <filter id="dsp_bm" x="-40%" y="-50%" width="180%" height="220%">
+    <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#01030a" flood-opacity="0.45"/>
+  </filter>
+  <filter id="glo_bm" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glo2_bm" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="7" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="aur_bm" x="-40%" y="-120%" width="180%" height="340%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <linearGradient id="aug_bm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+    <stop offset="0.35" stop-color="#a78bfa" stop-opacity="0.9"/>
+    <stop offset="0.7" stop-color="#38bdf8" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#ff6ac1" stop-opacity="0"/>
+  </linearGradient>
+</defs><clipPath id="clip_bm"><rect width="600" height="380" rx="22"/></clipPath><g clip-path="url(#clip_bm)"><rect width="600" height="380" fill="url(#bg_bm)"/>
+<circle cx="520" cy="50" r="160" fill="url(#orbbm_0)"><animateTransform attributeName="transform" type="translate" values="0 0; -16 14; 0 0" dur="14s" repeatCount="indefinite"/></circle>
+<circle cx="80" cy="340" r="140" fill="url(#orbbm_1)"><animateTransform attributeName="transform" type="translate" values="0 0; 16 -12; 0 0" dur="17s" repeatCount="indefinite"/></circle>
+<path d="M -60 336 C 160 306, 340 364, 540 330 S 680 310, 700 326" fill="none" stroke="url(#aug_bm)" stroke-width="46" stroke-linecap="round" filter="url(#aur_bm)" opacity="0.38"><animate attributeName="opacity" values="0.25;0.5;0.25" dur="16s" repeatCount="indefinite"/></path></g><clipPath id="cp_bm_main"><rect x="1" y="1" width="598" height="378" rx="22"/></clipPath>
+<rect x="1" y="1" width="598" height="378" rx="22" fill="url(#gf_bm)" stroke="url(#sp_bm)" stroke-width="1.4" filter="url(#ds_bm)"/>
+<rect x="17" y="2.5" width="566" height="1.6" rx="0.8" fill="url(#th_bm)"/>
+<rect x="23" y="375.5" width="554" height="1.6" rx="0.8" fill="url(#bh_bm)"/>
+<ellipse cx="145" cy="9" rx="190" ry="46" fill="url(#gl_bm)" clip-path="url(#cp_bm_main)"/>
+<rect x="1.75" y="1.75" width="596.5" height="376.5" rx="22" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.35"><animate attributeName="opacity" values="0.22;0.55;0.22" dur="4.2s" repeatCount="indefinite"/></rect>
+<g clip-path="url(#cp_bm_main)"><g transform="skewX(-14)"><rect x="-190" y="-60" width="170" height="498" fill="url(#sh_bm)"><animateTransform attributeName="transform" type="translate" values="0 0; 1018 0" dur="7s" repeatCount="indefinite"/></rect></g></g><g transform="translate(30,30)"><g transform="translate(0,0)">
+<rect width="159" height="24" rx="12.0" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1" filter="url(#dsp_bm)"/>
+<rect x="1" y="1" width="157" height="10" rx="12.0" fill="#ffffff" fill-opacity="0.07"/>
+<text x="79.5" y="15.7" fill="#38bdf8" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle">★ FLAGSHIP PROJECT</text>
+</g><text x="0" y="68" fill="#f7f9fd" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="800">Lightweight Browser</text><text x="0" y="102" fill="#9fb0c8" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13"><tspan x="0" dy="0">Fast, privacy-first Android browser built with Kotlin &amp; Compose.</tspan><tspan x="0" dy="20">Features profile isolation, ad &amp; tracker blocking, and M3 design.</tspan></text><g transform="translate(0,160)">
+<rect x="0" width="66" height="26" rx="13.0" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+<rect x="1" y="1" width="64" height="10" rx="13.0" fill="#ffffff" fill-opacity="0.06"/>
+<text x="33.0" y="16.9" fill="#eef2ff" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11" text-anchor="middle">Kotlin</text>
+<rect x="74" width="128" height="26" rx="13.0" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+<rect x="75" y="1" width="126" height="10" rx="13.0" fill="#ffffff" fill-opacity="0.06"/>
+<text x="138.0" y="16.9" fill="#eef2ff" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11" text-anchor="middle">Jetpack Compose</text>
+<rect x="210" width="114" height="26" rx="13.0" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+<rect x="211" y="1" width="112" height="10" rx="13.0" fill="#ffffff" fill-opacity="0.06"/>
+<text x="267.0" y="16.9" fill="#eef2ff" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11" text-anchor="middle">Multi-Profile</text>
+<rect x="332" width="135" height="26" rx="13.0" fill="#38bdf8" fill-opacity="0.13" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+<rect x="333" y="1" width="133" height="10" rx="13.0" fill="#ffffff" fill-opacity="0.06"/>
+<text x="399.5" y="16.9" fill="#eef2ff" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11" text-anchor="middle">Ad/Tracker Block</text>
+</g><g transform="translate(0,232)" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace"><text x="0" y="0" fill="#6b7a94" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11">SIZE</text><text x="0" y="25" fill="#38bdf8" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="18" font-weight="700">~2.0 MB</text><text x="165" y="0" fill="#6b7a94" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11">RELEASE</text><text x="165" y="25" fill="#a5b4fc" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="18" font-weight="700">v1.0.6</text><text x="330" y="0" fill="#6b7a94" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="11">PRIVACY</text><text x="330" y="25" fill="#3ddc84" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace" font-size="18" font-weight="700">Zero Telemetry</text></g></g></svg>

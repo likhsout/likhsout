@@ -1,94 +1,112 @@
-<!--
-  ┌───────────────────────────────────────────────────────────────┐
-  │  likhon · profile README                                      │
-  │  psst — you're reading the source. persist.likhon.curious=true│
-  └───────────────────────────────────────────────────────────────┘
--->
+<div align="center">
+  <img src="./header-hud.svg" alt="LIKHON Tactical HUD" width="100%" />
+</div>
 
-<!-- phones (≤600 px wide) get a stacked, large-type version of every graphic -->
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/header-mobile.svg" />
-  <img src="./assets/header.svg" width="100%" alt="A terminal runs 'python3 -m diu_scrapper --parse routine.xlsx', parses campus schedule grids into structured JSON, and a neon sign lights up: likhon — developer · automation builder · Bangladesh" />
-</picture>
+### `01 // SYSTEM TELEMETRY`
 
-<p align="center">
-  <a href="https://github.com/likhsout/DIU_Routine_Scrapper"><img src="https://img.shields.io/badge/DIU_Routine-Campus_Automation-a78bfa?style=flat-square&labelColor=0d1117&logo=python&logoColor=white" alt="DIU Routine Scrapper" /></a>
-  <a href="https://github.com/likhsout/watcher/releases/latest"><img src="https://img.shields.io/github/v/release/likhsout/watcher?style=flat-square&label=watcher&color=ff6ac1&labelColor=0d1117&logo=flutter&logoColor=white" alt="Latest Watcher release" /></a>
-  <a href="https://github.com/likhsout/cashbook/releases/latest"><img src="https://img.shields.io/github/v/release/likhsout/cashbook?style=flat-square&label=cashbook&color=3ddc84&labelColor=0d1117&logo=flutter&logoColor=white" alt="Latest CashBook release" /></a>
-  <a href="https://github.com/likhsout?tab=followers"><img src="https://img.shields.io/github/followers/likhsout?style=flat-square&label=followers&color=38bdf8&labelColor=0d1117&logo=github" alt="Followers" /></a>
-  <a href="mailto:raisulislamlikhon12@gmail.com"><img src="https://img.shields.io/badge/say_hi-email-ea4335?style=flat-square&labelColor=0d1117&logo=gmail&logoColor=white" alt="Say hi on Email" /></a>
-</p>
+<table>
+  <tr>
+    <th align="left">PARAM</th>
+    <th align="left">VALUE</th>
+  </tr>
+  <tr>
+    <td><code>CURRENT_FOCUS</code></td>
+    <td><code>[YOUR_CURRENT_FOCUS]</code></td>
+  </tr>
+  <tr>
+    <td><code>PRIMARY_STACK</code></td>
+    <td><code>[YOUR_PRIMARY_STACK]</code></td>
+  </tr>
+  <tr>
+    <td><code>ARCH_PHILOSOPHY</code></td>
+    <td><code>offline-first · zero-bloat · modular by default</code></td>
+  </tr>
+  <tr>
+    <td><code>AVAILABILITY</code></td>
+    <td><code>OPEN // [YOUR_AVAILABILITY]</code></td>
+  </tr>
+</table>
 
-<p align="center">Hey, I'm <b>Likhon</b> — Story Ends!</p>
+### `02 // ACTIVE ARSENAL`
 
-## `Featuring...`
+**LANGUAGES**
 
-<a href="https://github.com/likhsout/DIU_Routine_Scrapper">
-  <picture>
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/card-diu-mobile.svg" />
-    <img src="./assets/card-diu.svg" width="100%" alt="DIU Campus Schedule Parser — Smart multi-sheet Excel-to-JSON routine generator for Daffodil International University students: lossless parsing, regex time formatting, batch and section filtering, Python 3, pandas, openpyxl" />
-  </picture>
-</a>
+![Python](https://img.shields.io/badge/Python-161b22?style=flat-square&logo=python&logoColor=ffb000)
+![TypeScript](https://img.shields.io/badge/TypeScript-161b22?style=flat-square&logo=typescript&logoColor=ffb000)
+![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=flat-square&logo=javascript&logoColor=ffb000)
+![Dart](https://img.shields.io/badge/Dart-161b22?style=flat-square&logo=dart&logoColor=ffb000)
+![Kotlin](https://img.shields.io/badge/Kotlin-161b22?style=flat-square&logo=kotlin&logoColor=ffb000)
+![HTML5](https://img.shields.io/badge/HTML5-161b22?style=flat-square&logo=html5&logoColor=ffb000)
+![CSS3](https://img.shields.io/badge/CSS3-161b22?style=flat-square&logo=css3&logoColor=ffb000)
 
-<p align="center">
-  <a href="https://github.com/likhsout/watcher"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/tile-watcher.svg" /><img src="./assets/card-watcher.svg" width="49%" alt="Watcher — personal movie and series tracker built with Flutter with cloud backup" /></picture></a>
-  <a href="https://github.com/likhsout/cashbook"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/tile-cashbook.svg" /><img src="./assets/card-cashbook.svg" width="49%" alt="CashBook — offline-first personal finance management and debt ledger built with Flutter" /></picture></a>
-  <a href="https://github.com/likhsout/buffer-authenticator"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/tile-2fa.svg" /><img src="./assets/card-2fa.svg" width="49%" alt="Buffer Authenticator — offline, zero-knowledge 2FA codes with Manifest V3 and WebCrypto" /></picture></a>
-  <a href="https://github.com/likhsout/lightweight_browser"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/tile-browser.svg" /><img src="./assets/card-browser.svg" width="49%" alt="Lightweight Browser — tiny, privacy-first Android browser in Kotlin and Compose M3" /></picture></a>
-  <a href="https://github.com/likhsout/retailsync"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/tile-retailsync.svg" /><img src="./assets/card-retailsync.svg" width="49%" alt="RetailSync — centralized super shop warehouse management system for modern trade" /></picture></a>
-  <a href="https://github.com/likhsout/T-Block-Origin"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/tile-tblock.svg" /><img src="./assets/card-tblock.svg" width="49%" alt="T-Block Origin — fast, privacy-first Manifest V3 content blocker with Material Design 3" /></picture></a>
-</p>
+**FRONTEND / UI**
 
-## 📊 `Activity & Stats`
+![React](https://img.shields.io/badge/React-161b22?style=flat-square&logo=react&logoColor=ffb000)
+![Flutter](https://img.shields.io/badge/Flutter-161b22?style=flat-square&logo=flutter&logoColor=ffb000)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-161b22?style=flat-square&logo=tailwindcss&logoColor=ffb000)
+![Vite](https://img.shields.io/badge/Vite-161b22?style=flat-square&logo=vite&logoColor=ffb000)
 
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/highlights-mobile.svg" />
-  <img src="./assets/highlights.svg" width="100%" alt="Developer Highlights & Core Pillars" />
-</picture>
+**BACKEND / INFRA**
 
-<br/><br/>
+![Node.js](https://img.shields.io/badge/Node.js-161b22?style=flat-square&logo=nodedotjs&logoColor=ffb000)
+![SQLite](https://img.shields.io/badge/SQLite-161b22?style=flat-square&logo=sqlite&logoColor=ffb000)
+![Linux](https://img.shields.io/badge/Linux-161b22?style=flat-square&logo=linux&logoColor=ffb000)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-161b22?style=flat-square&logo=githubactions&logoColor=ffb000)
 
-<p align="center">
-  <img src="https://github-stats-extended.vercel.app/api?username=likhsout&show_icons=true&hide=contribs&show=prs_merged&bg_color=0b1020&title_color=3ddc84&icon_color=3ddc84&text_color=c9d1d9&border_color=1f2b45&border_radius=16&hide_rank=true&custom_title=likhon%20%2F%20stats" height="165" alt="Likhon's GitHub stats" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=likhsout&layout=compact&langs_count=6&bg_color=0b1020&title_color=a78bfa&text_color=c9d1d9&border_color=1f2b45&border_radius=16&custom_title=most%20used%20languages" height="165" alt="Most Used Languages" />
-  <img src="https://streak-stats.demolab.com?user=likhsout&background=0b1020&border=1f2b45&stroke=1f2b45&ring=3ddc84&fire=ff6ac1&currStreakNum=f0f6fc&currStreakLabel=3ddc84&sideNums=f0f6fc&sideLabels=8b949e&dates=8b949e&border_radius=16" height="165" alt="Likhon's contribution streak" />
-</p>
+**TOOLS**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/output/snake-light.svg" />
-  <img src="https://raw.githubusercontent.com/likhsout/likhsout/output/snake-dark.svg" width="100%" alt="A snake eating Likhon's contribution graph" />
-</picture>
+![Git](https://img.shields.io/badge/Git-161b22?style=flat-square&logo=git&logoColor=ffb000)
+![GitHub](https://img.shields.io/badge/GitHub-161b22?style=flat-square&logo=github&logoColor=ffb000)
+![Bash](https://img.shields.io/badge/Bash-161b22?style=flat-square&logo=gnubash&logoColor=ffb000)
+![VS Code](https://img.shields.io/badge/VS_Code-161b22?style=flat-square&logo=visualstudiocode&logoColor=ffb000)
+![Android Studio](https://img.shields.io/badge/Android_Studio-161b22?style=flat-square&logo=androidstudio&logoColor=ffb000)
 
-## 🧰 `Toolbox`
+### `03 // DEPLOYED MODULES`
 
-<p align="center">
-  <b>🚀 Languages &amp; Core</b><br/>
-  <img src="https://skillicons.dev/icons?i=python,dart,kotlin,ts,js,html,css" alt="Languages" /><br/><br/>
-  <b>📱 Mobile &amp; Frameworks</b><br/>
-  <img src="https://skillicons.dev/icons?i=flutter,androidstudio,react,tailwind,vite" alt="Frameworks" /><br/><br/>
-  <b>🛠️ Tools, Environments &amp; Databases</b><br/>
-  <img src="https://skillicons.dev/icons?i=sqlite,git,github,githubactions,linux,bash,vscode" alt="Tools" />
-</p>
+<table>
+  <tr>
+    <th align="left">MODULE ID</th>
+    <th align="left">SPECIFICATION</th>
+    <th align="left">STATUS</th>
+  </tr>
+  <tr>
+    <td><code>MOD-01</code></td>
+    <td>
+      <b>[PROJECT_1_NAME]</b><br/>
+      <sub>[ONE_LINE_TECHNICAL_SUMMARY]</sub><br/>
+      <a href="https://github.com/[YOUR_GITHUB_USERNAME]/[PROJECT_1_REPO]">github.com/…/[PROJECT_1_REPO] →</a>
+    </td>
+    <td><img src="https://img.shields.io/badge/STATUS-ACTIVE-b8ff00?style=flat-square&labelColor=0d1117" alt="ACTIVE" /></td>
+  </tr>
+  <tr>
+    <td><code>MOD-02</code></td>
+    <td>
+      <b>[PROJECT_2_NAME]</b><br/>
+      <sub>[ONE_LINE_TECHNICAL_SUMMARY]</sub><br/>
+      <a href="https://github.com/[YOUR_GITHUB_USERNAME]/[PROJECT_2_REPO]">github.com/…/[PROJECT_2_REPO] →</a>
+    </td>
+    <td><img src="https://img.shields.io/badge/STATUS-STABLE-ffb000?style=flat-square&labelColor=0d1117" alt="STABLE" /></td>
+  </tr>
+  <tr>
+    <td><code>MOD-03</code></td>
+    <td>
+      <b>[PROJECT_3_NAME]</b><br/>
+      <sub>[ONE_LINE_TECHNICAL_SUMMARY]</sub><br/>
+      <a href="https://github.com/[YOUR_GITHUB_USERNAME]/[PROJECT_3_REPO]">github.com/…/[PROJECT_3_REPO] →</a>
+    </td>
+    <td><img src="https://img.shields.io/badge/STATUS-WIP-161b22?style=flat-square&labelColor=0d1117" alt="WIP" /></td>
+  </tr>
+</table>
 
-## 📡 `Say Hello to likhon`
+### `04 // COMMS & UPLINK`
 
-Got an idea for the DIU Routine Scrapper? Found a bug or want a feature in Watcher, CashBook, or Lightweight Browser? Open an issue, send a PR, or just say hi 👋
+<div align="center">
 
-<p align="left">
-  <a href="mailto:raisulislamlikhon12@gmail.com"><img src="https://img.shields.io/badge/email-raisulislamlikhon12@gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d1117" alt="Email" /></a>
-  <a href="https://www.instagram.com/likhsout" target="_blank"><img src="https://img.shields.io/badge/instagram-@likhsout-e4405f?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0d1117" alt="Instagram" /></a>
-  <a href="https://github.com/likhsout"><img src="https://img.shields.io/badge/github-likhsout-181717?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117" alt="GitHub" /></a>
-  <a href="https://github.com/likhsout/DIU_Routine_Scrapper/issues/new"><img src="https://img.shields.io/badge/suggest-routine_feature-a78bfa?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117" alt="Suggest Routine Feature" /></a>
-</p>
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-161b22?style=flat-square&logo=globe&logoColor=ffb000)]([YOUR_PORTFOLIO_URL])
+[![X](https://img.shields.io/badge/X-161b22?style=flat-square&logo=x&logoColor=ffb000)]([YOUR_X_URL])
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-161b22?style=flat-square&logo=linkedin&logoColor=ffb000)]([YOUR_LINKEDIN_URL])
+[![Email](https://img.shields.io/badge/EMAIL-161b22?style=flat-square&logo=gmail&logoColor=b8ff00)](mailto:[YOUR_EMAIL])
 
-<br/>
+</div>
 
-<picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/main/assets/footer-mobile.svg" />
-  <img src="./assets/footer.svg" width="100%" alt="$ exit — thanks for stopping by, see you in the next build." />
-</picture>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=likhsout&style=flat-square&color=3ddc84&label=profile+views" alt="Profile views" />
-</p>
+<p align="right"><code>END OF TRANSMISSION // EOF</code></p>

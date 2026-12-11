@@ -77,14 +77,11 @@
 
 ### `03 // DEPLOYED MODULES`
 
-<p align="right"><sub><code>SELECTED BUILDS 07</code></sub></p>
+<p align="right"><sub><code>ACTIVE BUILDS // 07</code></sub></p>
 
 <a href="https://github.com/likhsout/DIU_Routine_Scrapper">
   <img src="./assets/card-diu.svg" alt="Featured module: DIU Routine Scrapper — smarter way to turn campus schedules into data, multi-sheet Excel to structured filterable JSON" width="100%" />
 </a>
-
-<details>
-<summary><code>▸ EXPAND // 06 MORE BUILDS</code></summary>
 
 <p align="center">
   <a href="https://github.com/likhsout/watcher"><img src="./assets/card-watcher.svg" alt="Watcher — personal movie and series tracker with cloud backup" width="49%" /></a>
@@ -95,17 +92,15 @@
   <a href="https://github.com/likhsout/T-Block-Origin"><img src="./assets/card-tblock.svg" alt="T-Block Origin — fast Manifest V3 content blocker with Material Design 3" width="49%" /></a>
 </p>
 
-</details>
-
 ### `04 // COMMS & UPLINK`
 
 <p align="right"><sub><code>OPEN CHANNELS</code></sub></p>
 
 <p align="center">
-  <a href="mailto:raisulislamlikhon12@gmail.com"><img src="https://img.shields.io/badge/EMAIL-161b22?style=flat-square&logo=gmail&logoColor=a78bfa" alt="Email" /></a>
-  <a href="https://www.instagram.com/likhsout"><img src="https://img.shields.io/badge/INSTAGRAM-161b22?style=flat-square&logo=instagram&logoColor=a78bfa" alt="Instagram" /></a>
-  <a href="https://github.com/likhsout"><img src="https://img.shields.io/badge/GITHUB-161b22?style=flat-square&logo=github&logoColor=a78bfa" alt="GitHub" /></a>
-  <a href="https://github.com/likhsout?tab=followers"><img src="https://img.shields.io/badge/FOLLOW_THE_BUILD-161b22?style=flat-square&logo=github&logoColor=a78bfa" alt="Followers" /></a>
+  <a href="mailto:raisulislamlikhon12@gmail.com"><img src="https://img.shields.io/badge/EMAIL-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>&nbsp;
+  <a href="https://www.instagram.com/likhsout"><img src="https://img.shields.io/badge/INSTAGRAM-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>&nbsp;
+  <a href="https://github.com/likhsout"><img src="https://img.shields.io/badge/GITHUB-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>&nbsp;
+  <a href="https://github.com/likhsout?tab=followers"><img src="https://img.shields.io/badge/FOLLOW_THE_BUILD-06B6D4?style=for-the-badge&logo=github&logoColor=white" alt="Followers" /></a>
 </p>
 
 <p align="right"><code>END OF TRANSMISSION // EOF</code></p>

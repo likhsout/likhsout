@@ -17,7 +17,7 @@
 <img src="./assets/header.svg" alt="LIKHON — telemetry deck banner: SYS.ID LIKHON-DEV, online, Dhaka UTC+06, full-stack systems and interface engineer" width="100%" />
 
 <p align="center">
-  <code>&gt;</code> Hey, I'm <b>Likhon</b> — Story Ends! <code>▮</code> &nbsp;&nbsp;
+  <code>&gt;</code> Hey, I'm <b>Likhon</b> — Story Ends! <img src="./assets/cursor.svg" alt="" height="18" /> &nbsp;&nbsp;
   <a href="https://github.com/likhsout/DIU_Routine_Scrapper"><code>FEATURED PROJECT ↗</code></a> &nbsp;·&nbsp;
   <a href="https://github.com/likhsout?tab=followers"><code>FOLLOW THE BUILD ↗</code></a>
 </p>
@@ -27,15 +27,6 @@
 <p align="right"><sub><code>SESSION_01</code></sub></p>
 
 <img src="./assets/terminal.svg" alt="Terminal session: whoami → Likhon, developer and automation builder; build-notes: useful tools, thoughtful interfaces, less friction; Python, Flutter, Kotlin, TypeScript" width="100%" />
-
-<table>
-  <tr>
-    <td><sub>CURRENT_FOCUS</sub><br/><code>[YOUR_CURRENT_FOCUS]</code></td>
-    <td><sub>PRIMARY_STACK</sub><br/><code>Python · Flutter · Kotlin · TypeScript</code></td>
-    <td><sub>ARCH_PHILOSOPHY</sub><br/><code>offline-first · zero-bloat · modular</code></td>
-    <td><sub>AVAILABILITY</sub><br/><code>OPEN // [YOUR_AVAILABILITY]</code></td>
-  </tr>
-</table>
 
 ### `02 // ACTIVE ARSENAL`
 
@@ -92,6 +83,9 @@
   <img src="./assets/card-diu.svg" alt="Featured module: DIU Routine Scrapper — smarter way to turn campus schedules into data, multi-sheet Excel to structured filterable JSON" width="100%" />
 </a>
 
+<details>
+<summary><code>▸ EXPAND // 06 MORE BUILDS</code></summary>
+
 <p align="center">
   <a href="https://github.com/likhsout/watcher"><img src="./assets/card-watcher.svg" alt="Watcher — personal movie and series tracker with cloud backup" width="49%" /></a>
   <a href="https://github.com/likhsout/cashbook"><img src="./assets/card-cashbook.svg" alt="CashBook — offline-first personal finance management and debt ledger" width="49%" /></a>
@@ -100,6 +94,8 @@
   <a href="https://github.com/likhsout/retailsync"><img src="./assets/card-retailsync.svg" alt="RetailSync — centralized super-shop warehouse management for modern trade" width="49%" /></a>
   <a href="https://github.com/likhsout/T-Block-Origin"><img src="./assets/card-tblock.svg" alt="T-Block Origin — fast Manifest V3 content blocker with Material Design 3" width="49%" /></a>
 </p>
+
+</details>
 
 ### `04 // COMMS & UPLINK`
 

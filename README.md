@@ -4,11 +4,11 @@
 
 I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser extensions and small automations, and I keep them offline-first and private wherever I can. Right now I'm working on [Google Photonest](https://github.com/likhsout/google-photonest), a patch bundle for the Google Photos Android app.
 
-## Toolkit
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/head-toolkit.svg" /><img src="./assets/light/head-toolkit.svg" alt="Toolkit" height="36" /></picture></h2>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/toolkit.svg" /><img src="./assets/light/toolkit.svg" alt="Toolkit: Languages: Python, Dart, Kotlin, TypeScript, JavaScript; Apps and UI: Flutter, Jetpack Compose, React, Tailwind CSS; Tools: Node.js, SQLite, Linux, GitHub Actions, Git, Bash" width="100%" /></picture>
 
-## Projects
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/head-projects.svg" /><img src="./assets/light/head-projects.svg" alt="Projects" height="36" /></picture></h2>
 
 <a href="https://play.google.com/store/apps/details?id=com.om.diucampusschedule"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-campus.svg" /><img src="./assets/light/feature-campus.svg" alt="DIU Campus Schedule: A campus assistant app for Daffodil International University: class schedules, exams, tasks and notes." width="100%" /></picture></a>
 
@@ -27,11 +27,11 @@ I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser e
   <a href="https://github.com/likhsout/Portfolio-Maker"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-portfolio-maker.svg" /><img src="./assets/light/card-portfolio-maker.svg" alt="Portfolio Maker: Zero-dependency developer portfolio template with no build step." width="49%" /></picture></a>
 </p>
 
-## Contributions
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/head-contributions.svg" /><img src="./assets/light/head-contributions.svg" alt="Contributions" height="36" /></picture></h2>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/likhsout/likhsout/output/snake-dark.svg" /><img src="https://raw.githubusercontent.com/likhsout/likhsout/output/snake-light.svg" alt="Animation of a snake eating my GitHub contribution graph" width="100%" /></picture>
 
-## Get in touch
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/head-get-in-touch.svg" /><img src="./assets/light/head-get-in-touch.svg" alt="Get in touch" height="36" /></picture></h2>
 
 <p>
   <a href="mailto:raisulislamlikhon12@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/btn-email.svg" /><img src="./assets/light/btn-email.svg" alt="Email me" height="48" /></picture></a>

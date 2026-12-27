@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/hero.svg" /><img src="./assets/light/hero.svg" alt="Raisul Islam Likhon, Dhaka, Bangladesh. I build Android apps, Flutter tools and automation that stay out of your way." width="100%" /></picture>
 
-I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser extensions and small automations, and I keep them offline-first and private wherever I can. Right now I'm working on [Resonance](https://github.com/likhsout/resonance), a local music player for Android.
+I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser extensions and small automations, and I keep them offline-first and private wherever I can. Right now I'm working on [Google Photonest](https://github.com/likhsout/google-photonest), a patch bundle for the Google Photos Android app.
 
 ## Toolkit
 
@@ -10,12 +10,12 @@ I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser e
 
 ## Projects
 
-<a href="https://github.com/likhsout/resonance"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-resonance.svg" /><img src="./assets/light/feature-resonance.svg" alt="Resonance: A fully offline local music player for Android, designed in Material 3 Expressive." width="100%" /></picture></a>
+<a href="https://github.com/likhsout/google-photonest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-photonest.svg" /><img src="./assets/light/feature-photonest.svg" alt="Google Photonest: Unofficial Morphe-compatible patch bundle for the Google Photos Android app." width="100%" /></picture></a>
 
 <a href="https://github.com/likhsout/DIU_Routine_Scrapper"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-diu.svg" /><img src="./assets/light/feature-diu.svg" alt="DIU Routine Scrapper: Turns multi-sheet campus routine spreadsheets into structured, filterable JSON." width="100%" /></picture></a>
 
 <p align="center">
-  <a href="https://github.com/likhsout/google-photonest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-photonest.svg" /><img src="./assets/light/card-photonest.svg" alt="Google Photonest: Unofficial Morphe-compatible patch bundle for the Google Photos Android app." width="49%" /></picture></a>
+  <a href="https://github.com/likhsout/resonance"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-resonance.svg" /><img src="./assets/light/card-resonance.svg" alt="Resonance: Fully offline local music player for Android, designed in Material 3 Expressive." width="49%" /></picture></a>
   <a href="https://github.com/likhsout/likhsout-rvx-patches"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-rvx.svg" /><img src="./assets/light/card-rvx.svg" alt="Likhsout RVX Patches: Morphe-compatible YouTube and YouTube Music patches with MicroG support." width="49%" /></picture></a>
   <a href="https://github.com/likhsout/watcher"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-watcher.svg" /><img src="./assets/light/card-watcher.svg" alt="Watcher: Personal movie and series tracker with cloud backup." width="49%" /></picture></a>
   <a href="https://github.com/likhsout/cashbook"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-cashbook.svg" /><img src="./assets/light/card-cashbook.svg" alt="CashBook: Offline-first personal finance manager and debt ledger." width="49%" /></picture></a>

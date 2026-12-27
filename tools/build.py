@@ -38,9 +38,9 @@ TOOLKIT = [
 
 # file, eyebrow, title, description, tags, icon, repo, colour role
 FEATURED = [
-    ("feature-resonance", "Now building", "Resonance",
-     "A fully offline local music player for Android, designed in Material 3 Expressive.",
-     ["Flutter", "Dart"], "music", "resonance", "primary"),
+    ("feature-photonest", "Now building", "Google Photonest",
+     "Unofficial Morphe-compatible patch bundle for the Google Photos Android app.",
+     ["Java", "Morphe"], "image", "google-photonest", "primary"),
     ("feature-diu", "Flagship", "DIU Routine Scrapper",
      "Turns multi-sheet campus routine spreadsheets into structured, filterable JSON.",
      ["Python", "Pandas"], "table", "DIU_Routine_Scrapper", "plum"),
@@ -48,9 +48,9 @@ FEATURED = [
 
 # file, title, description, tags, icon, repo
 CARDS = [
-    ("card-photonest", "Google Photonest",
-     "Unofficial Morphe-compatible patch bundle for the Google Photos Android app.",
-     "Java · Morphe", "image", "google-photonest"),
+    ("card-resonance", "Resonance",
+     "Fully offline local music player for Android, designed in Material 3 Expressive.",
+     "Flutter · Dart", "music", "resonance"),
     ("card-rvx", "Likhsout RVX Patches",
      "Morphe-compatible YouTube and YouTube Music patches with MicroG support.",
      "Kotlin · Java", "layers", "likhsout-rvx-patches"),
@@ -292,13 +292,14 @@ def toolkit(t):
 
 
 def featured(t, eyebrow, title, desc, tags, ic, role):
-    W, H, c = 880, 222, t[role]
+    W, c = 880, t[role]
+    lines = wrap(desc, 17, "regular", 640)
+    H = 222 + (len(lines) - 1) * 25  # a second line of description makes the card taller
     o = [f'<rect width="{W}" height="{H}" rx="40" fill="{c["bg"]}"/>',
-         cookie(107, 111, 150, c["shape"]),
-         f'<g transform="translate(107 111)"><g class="pop">{icon(ic, -28, -28, 56, c["icon"])}</g></g>',
+         cookie(107, H / 2, 150, c["shape"]),
+         f'<g transform="translate(107 {H / 2})"><g class="pop">{icon(ic, -28, -28, 56, c["icon"])}</g></g>',
          text(eyebrow.upper(), 206, 50, 14, "bold", c["sub"], track=0.08),
          text(title, 204, 94, 38, "display", c["fg"], track=-0.01)]
-    lines = wrap(desc, 17, "regular", 630)
     for i, line in enumerate(lines):
         o.append(text(line, 206, 126 + i * 25, 17, "regular", c["sub"]))
     y = 126 + (len(lines) - 1) * 25 + 20
@@ -354,7 +355,7 @@ def readme():
            pic("hero", f"{' '.join(NAME)}, {PLACE}. {TAGLINE}", 'width="100%"'), "",
            "I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser extensions and "
            "small automations, and I keep them offline-first and private wherever I can. "
-           f"Right now I'm working on [Resonance]({repo('resonance')}), a local music player for Android.", "",
+           f"Right now I'm working on [Google Photonest]({repo('google-photonest')}), a patch bundle for the Google Photos Android app.", "",
            "## Toolkit", "",
            pic("toolkit", "Toolkit: " + "; ".join(f"{g}: {', '.join(i)}" for g, i in TOOLKIT), 'width="100%"'), "",
            "## Projects", ""]

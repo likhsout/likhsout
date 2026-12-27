@@ -23,8 +23,8 @@ from fontTools.varLib import instancer
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Extra decoration: chip logos, styled headings, banner sparkles, card shapes and arrows.
-# Off by default; run with POLISH=1 to build with it.
-POLISH = os.environ.get("POLISH") == "1"
+# On by default; run with POLISH=0 to build without it.
+POLISH = os.environ.get("POLISH") != "0"
 USER = "likhsout"
 
 # ───────────────────────────── content ─────────────────────────────

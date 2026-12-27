@@ -32,7 +32,6 @@ USER = "likhsout"
 NAME = ["Raisul Islam", "Likhon"]
 PLACE = "Dhaka, Bangladesh"
 TAGLINE = "I build Android apps, Flutter tools and automation that stay out of your way."
-INITIALS = "RL"
 
 TOOLKIT = [
     ("Languages", ["Python", "Dart", "Kotlin", "TypeScript", "JavaScript"]),
@@ -285,12 +284,19 @@ def svg(w, h, title, body, motion=True):
 # ───────────────────────────── the images ─────────────────────────────
 
 
+def android(color, eye):
+    """The Android robot's head, centred on 0, 0: a dome, two antennae and two eyes."""
+    return (f'<path d="M-62 34A62 62 0 0 1 62 34Z" fill="{color}"/>'
+            f'<path d="M-33-19L-47-43M33-19L47-43" fill="none" stroke="{color}" stroke-width="8" stroke-linecap="round"/>'
+            f'<circle cx="-27" cy="7" r="6.5" fill="{eye}"/><circle cx="27" cy="7" r="6.5" fill="{eye}"/>')
+
+
 def hero(t):
     W, H = 880, 330
     o = ['<defs><clipPath id="c"><rect width="880" height="330" rx="44"/></clipPath></defs><g clip-path="url(#c)">',
          f'<rect width="{W}" height="{H}" fill="{t["hero_bg"]}"/>',
          cookie(750, 120, 400, t["hero_shape"]),
-         f'<g transform="translate(750 122)"><g class="pop">{text(INITIALS, 0, 27, 76, "display", t["hero_mark"], "middle", -0.03)}</g></g>',
+         f'<g transform="translate(750 126)"><g class="pop">{android(t["hero_mark"], t["hero_shape"])}</g></g>',
          f'<g transform="translate(514 63)"><g class="float"><rect x="-66" y="-29" width="132" height="58" rx="29" fill="{t["hero_pill"]}"/></g></g>',
          f'<g transform="translate(588 254)"><rect class="morph" x="-42" y="-42" width="84" height="84" rx="42" fill="{t["hero_blob"]}"/></g>']
     if POLISH:

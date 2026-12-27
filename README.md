@@ -10,9 +10,9 @@ I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser e
 
 ## Projects
 
-<a href="https://github.com/likhsout/google-photonest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-photonest.svg" /><img src="./assets/light/feature-photonest.svg" alt="Google Photonest: Unofficial Morphe-compatible patch bundle for the Google Photos Android app." width="100%" /></picture></a>
+<a href="https://play.google.com/store/apps/details?id=com.om.diucampusschedule"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-campus.svg" /><img src="./assets/light/feature-campus.svg" alt="DIU Campus Schedule: A campus assistant app for Daffodil International University: class schedules, exams, tasks and notes." width="100%" /></picture></a>
 
-<a href="https://github.com/likhsout/DIU_Routine_Scrapper"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-diu.svg" /><img src="./assets/light/feature-diu.svg" alt="DIU Routine Scrapper: Turns multi-sheet campus routine spreadsheets into structured, filterable JSON." width="100%" /></picture></a>
+<a href="https://github.com/likhsout/google-photonest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/feature-photonest.svg" /><img src="./assets/light/feature-photonest.svg" alt="Google Photonest: Unofficial Morphe-compatible patch bundle for the Google Photos Android app." width="100%" /></picture></a>
 
 <p align="center">
   <a href="https://github.com/likhsout/resonance"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-resonance.svg" /><img src="./assets/light/card-resonance.svg" alt="Resonance: Fully offline local music player for Android, designed in Material 3 Expressive." width="49%" /></picture></a>
@@ -23,6 +23,7 @@ I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser e
   <a href="https://github.com/likhsout/lightweight_browser"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-browser.svg" /><img src="./assets/light/card-browser.svg" alt="Lightweight Browser: Tiny privacy-first Android browser with zero telemetry." width="49%" /></picture></a>
   <a href="https://github.com/likhsout/retailsync"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-retailsync.svg" /><img src="./assets/light/card-retailsync.svg" alt="RetailSync: Centralized super-shop warehouse management for modern trade." width="49%" /></picture></a>
   <a href="https://github.com/likhsout/T-Block-Origin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-tblock.svg" /><img src="./assets/light/card-tblock.svg" alt="T-Block Origin: Fast Manifest V3 content blocker with Material Design 3." width="49%" /></picture></a>
+  <a href="https://github.com/likhsout/DIU_Routine_Scrapper"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-diu.svg" /><img src="./assets/light/card-diu.svg" alt="DIU Routine Scrapper: Turns multi-sheet campus routine spreadsheets into structured, filterable JSON." width="49%" /></picture></a>
 </p>
 
 ## Contributions

@@ -36,14 +36,16 @@ TOOLKIT = [
     ("Tools", ["Node.js", "SQLite", "Linux", "GitHub Actions", "Git", "Bash"]),
 ]
 
-# file, eyebrow, title, description, tags, icon, repo, colour role
+# file, eyebrow, title, description, tags, icon, link, colour role, button label
 FEATURED = [
+    # The source repo (NeoTechDev/DIU-Campus-Schedule-android) is private, so this links to Google Play.
+    ("feature-campus", "Flagship", "DIU Campus Schedule",
+     "A campus assistant app for Daffodil International University: class schedules, exams, tasks and notes.",
+     ["Kotlin", "Jetpack Compose", "Firebase"], "calendar",
+     "https://play.google.com/store/apps/details?id=com.om.diucampusschedule", "primary", "Get it on Google Play"),
     ("feature-photonest", "Now building", "Google Photonest",
      "Unofficial Morphe-compatible patch bundle for the Google Photos Android app.",
-     ["Java", "Morphe"], "image", "google-photonest", "primary"),
-    ("feature-diu", "Flagship", "DIU Routine Scrapper",
-     "Turns multi-sheet campus routine spreadsheets into structured, filterable JSON.",
-     ["Python", "Pandas"], "table", "DIU_Routine_Scrapper", "plum"),
+     ["Java", "Morphe"], "image", f"https://github.com/{USER}/google-photonest", "plum", "View repository"),
 ]
 
 # file, title, description, tags, icon, repo
@@ -72,6 +74,9 @@ CARDS = [
     ("card-tblock", "T-Block Origin",
      "Fast Manifest V3 content blocker with Material Design 3.",
      "JavaScript · MV3", "block", "T-Block-Origin"),
+    ("card-diu", "DIU Routine Scrapper",
+     "Turns multi-sheet campus routine spreadsheets into structured, filterable JSON.",
+     "Python · Pandas", "table", "DIU_Routine_Scrapper"),
 ]
 
 # file, label, icon, style, link
@@ -215,6 +220,7 @@ def cookie(cx, cy, size, color, n=12, cls="spin"):
 
 ICONS = {
     "music": '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     "table": '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18M9 4v16"/>',
     "image": '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',
     "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
@@ -291,7 +297,7 @@ def toolkit(t):
     return svg(W, y - row_gap, f"Toolkit. {names}", "".join(o), motion=False)
 
 
-def featured(t, eyebrow, title, desc, tags, ic, role):
+def featured(t, eyebrow, title, desc, tags, ic, role, label):
     W, c = 880, t[role]
     lines = wrap(desc, 17, "regular", 640)
     H = 222 + (len(lines) - 1) * 25  # a second line of description makes the card taller
@@ -303,7 +309,6 @@ def featured(t, eyebrow, title, desc, tags, ic, role):
     for i, line in enumerate(lines):
         o.append(text(line, 206, 126 + i * 25, 17, "regular", c["sub"]))
     y = 126 + (len(lines) - 1) * 25 + 20
-    label = "View repository"
     bw = FACES["bold"].width(label, 16) + 24 + 20 + 10 + 24
     o.append(f'<rect x="206" y="{y}" width="{bw:.1f}" height="46" rx="23" fill="{c["btn_bg"]}"/>')
     o.append(icon("arrow", 230, y + 13, 20, c["btn_fg"], 2.4))
@@ -359,8 +364,8 @@ def readme():
            "## Toolkit", "",
            pic("toolkit", "Toolkit: " + "; ".join(f"{g}: {', '.join(i)}" for g, i in TOOLKIT), 'width="100%"'), "",
            "## Projects", ""]
-    for f, _, title, desc, _, _, r, _ in FEATURED:
-        out += [f'<a href="{repo(r)}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "100%" + chr(34))}</a>', ""]
+    for f, _, title, desc, _, _, link, _, _ in FEATURED:
+        out += [f'<a href="{link}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "100%" + chr(34))}</a>', ""]
     out.append('<p align="center">')
     for f, title, desc, _, _, r in CARDS:
         out.append(f'  <a href="{repo(r)}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "49%" + chr(34))}</a>')
@@ -384,8 +389,8 @@ def main():
         d = os.path.join(REPO, "assets", theme)
         os.makedirs(d, exist_ok=True)
         files = {"hero": hero(t), "toolkit": toolkit(t)}
-        for f, eyebrow, title, desc, tags, ic, _, role in FEATURED:
-            files[f] = featured(t, eyebrow, title, desc, tags, ic, role)
+        for f, eyebrow, title, desc, tags, ic, _, role, label in FEATURED:
+            files[f] = featured(t, eyebrow, title, desc, tags, ic, role, label)
         for i, (f, title, desc, tags, ic, _) in enumerate(CARDS):
             files[f] = card(t, title, desc, tags, ic, "rose" if i % 4 in (0, 3) else "amber")
         for f, label, ic, style, _ in BUTTONS:

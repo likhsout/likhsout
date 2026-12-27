@@ -90,7 +90,7 @@ CARDS = [
 BUTTONS = [
     ("btn-email", "Email me", "mail", "filled", "mailto:raisulislamlikhon12@gmail.com"),
     ("btn-portfolio", "Portfolio", "site", "tonal", "https://likhsout.github.io"),
-    ("btn-instagram", "Instagram", "camera", "outlined", "https://www.instagram.com/likhsout"),
+    ("btn-instagram", "Instagram", "camera", "filled", "https://www.instagram.com/likhsout"),
     ("btn-follow", "Follow on GitHub", "follow", "tonal", f"https://github.com/{USER}?tab=followers"),
 ]
 
@@ -362,17 +362,17 @@ def card(t, title, desc, tags, ic, role):
     W, H, c = 432, 204, t[role]
     o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="32"/></clipPath></defs>'
          f'<rect width="{W}" height="{H}" rx="32" fill="{c["bg"]}"/>',
-         (f'<g clip-path="url(#c)">{cookie(W - 6, H + 2, 170, c["deco"], cls="")}</g>'
+         (f'<g clip-path="url(#c)">{cookie(W - 6, H + 2, 170, c["deco"], cls="slow")}</g>'
           f'<circle cx="{W - 44}" cy="52" r="18" fill="{c["deco"]}"/>' + icon("arrow", W - 53, 43, 18, c["fg"], 2.2)) if POLISH else "",
-         f'<rect x="26" y="26" width="52" height="52" rx="18" fill="{c["ibg"]}"/>',
-         icon(ic, 39, 39, 26, c["ifg"]),
+         cookie(52, 52, 70, c["ibg"]),
+         f'<g transform="translate(52 52)"><g class="pop">{icon(ic, -13, -13, 26, c["ifg"])}</g></g>',
          text(title, 92, 60, 23, "bold", c["fg"])]
     lines = wrap(desc, 15.5, "regular", 350 if POLISH else 380)
     assert len(lines) <= 3, f"description too long for a card: {title}"
     for i, line in enumerate(lines):
         o.append(text(line, 26, 110 + i * 23, 15.5, "regular", c["sub"]))
     o.append(text(tags, 26, H - 26, 14, "bold", c["fg"]))
-    return svg(W, H, f"{title}. {desc} {tags}.", "".join(o), motion=False)
+    return svg(W, H, f"{title}. {desc} {tags}.", "".join(o))
 
 
 def sparkle(cx, cy, k, color, delay=0.0):

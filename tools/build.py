@@ -12,6 +12,7 @@ To change a project, a chip or a colour, edit the data below and run it again.
 """
 import io
 import json
+import math
 import os
 import sys
 
@@ -78,12 +79,9 @@ CARDS = [
     ("card-tblock", "T-Block Origin",
      "Fast Manifest V3 content blocker with Material Design 3.",
      "JavaScript · MV3", "block", "T-Block-Origin"),
-    ("card-diu", "DIU Routine Scrapper",
-     "Turns multi-sheet campus routine spreadsheets into structured, filterable JSON.",
-     "Python · Pandas", "table", "DIU_Routine_Scrapper"),
     ("card-portfolio-maker", "Portfolio Maker",
-     "Zero-dependency developer portfolio template with no build step.",
-     "HTML · CSS · JavaScript", "site", "Portfolio-Maker"),
+     "Makes a portfolio website and a matching GitHub README from one content file.",
+     "Python · HTML · SVG", "site", "Portfolio-Maker"),
 ]
 
 # file, label, icon, style, link
@@ -284,24 +282,73 @@ def svg(w, h, title, body, motion=True):
 # ───────────────────────────── the images ─────────────────────────────
 
 
+# One 16 second loop: look around, tilt, wiggle the antennae, hop, with a blink between each.
+ANDROID_MOTION = """<style>
+.eye{transform-box:fill-box;transform-origin:center}.al{transform-origin:-33px -19px}.ar{transform-origin:33px -19px}.hd{transform-origin:0 34px}
+@media (prefers-reduced-motion:no-preference){
+.eye{animation:blink 16s linear infinite}.eyes{animation:look 16s ease-in-out infinite}.hd{animation:head 16s ease-in-out infinite}
+.al{animation:al 16s ease-in-out infinite}.ar{animation:ar 16s ease-in-out infinite}
+}
+@keyframes blink{0%,1.5%,3.5%,12%,14%,24%,26%,49%,51%,53%,73%,75%,95%,97%,100%{transform:scaleY(1)}2.5%,13%,25%,50%,52%,74%,96%{transform:scaleY(.1)}}
+@keyframes look{0%,4%{transform:translateX(0)}7%,12%{transform:translateX(-7px)}15%,20%{transform:translateX(7px)}23%,100%{transform:translateX(0)}}
+@keyframes head{0%,27%{transform:none}31%,36%{transform:rotate(-11deg)}41%,46%{transform:rotate(11deg)}50%,77%{transform:none}
+79%{transform:scale(1.08,.88)}82%{transform:translateY(-22px) scale(.96,1.05)}85%{transform:scale(1.07,.9)}87%{transform:translateY(-4px)}89%,100%{transform:none}}
+@keyframes al{0%,54%{transform:none}56%,60%{transform:rotate(-16deg)}58%,62%{transform:rotate(10deg)}64%{transform:rotate(-5deg)}66%,79%{transform:none}82%{transform:rotate(-9deg)}85%{transform:rotate(12deg)}89%,100%{transform:none}}
+@keyframes ar{0%,54%{transform:none}56%,60%{transform:rotate(16deg)}58%,62%{transform:rotate(-10deg)}64%{transform:rotate(5deg)}66%,79%{transform:none}82%{transform:rotate(9deg)}85%{transform:rotate(-12deg)}89%,100%{transform:none}}
+</style>"""
+
+
 def android(color, eye):
-    """The Android robot's head, centred on 0, 0: a dome, two antennae and two eyes."""
-    return (f'<path d="M-62 34A62 62 0 0 1 62 34Z" fill="{color}"/>'
-            f'<path d="M-33-19L-47-43M33-19L47-43" fill="none" stroke="{color}" stroke-width="8" stroke-linecap="round"/>'
-            f'<circle cx="-27" cy="7" r="6.5" fill="{eye}"/><circle cx="27" cy="7" r="6.5" fill="{eye}"/>')
+    """The Android robot's head, centred on 0, 0: a dome, two antennae and two eyes, each able to move."""
+    ant = f'fill="none" stroke="{color}" stroke-width="8" stroke-linecap="round"'
+    return (f'{ANDROID_MOTION}<g class="hd"><path class="al" d="M-33-19L-47-43" {ant}/><path class="ar" d="M33-19L47-43" {ant}/>'
+            f'<path d="M-62 34A62 62 0 0 1 62 34Z" fill="{color}"/>'
+            f'<g class="eyes"><circle class="eye" cx="-27" cy="7" r="6.5" fill="{eye}"/><circle class="eye" cx="27" cy="7" r="6.5" fill="{eye}"/></g></g>')
+
+
+def _frame(t, n=96):
+    """The outline at time t (0 to 1), the same as the portrait frame on the website. Two waves around a circle swell
+    and fade, so the shape flows from clover to flower to circle to rounded square and back without stopping."""
+    a4 = .085 * math.cos(2 * math.pi * t)
+    a8 = .045 * math.sin(4 * math.pi * t)
+    pts = []
+    for k in range(n):
+        th = 2 * math.pi * k / n
+        r = 40 * (1 + a4 * math.cos(4 * th) + a8 * math.cos(8 * th))
+        pts.append(f"{r * math.sin(th):.1f} {-r * math.cos(th):.1f}")
+    return "M" + "L".join(pts) + "Z"
+
+
+def flow(cx, cy, scale, main, gold, plum, steps=36):
+    """The flowing frame: gold and plum layers rock behind the main shape. The <animate> element ignores the reduced
+    motion setting, so a still copy of the shape takes its place for people who ask for less movement."""
+    frames = [_frame(k / steps) for k in range(steps)]
+    morph = f'<animate attributeName="d" dur="20s" repeatCount="indefinite" values="{";".join(frames + frames[:1])}"/>'
+
+    def layers(ref):
+        return (f'<g class="rock-b"><use href="#{ref}" transform="scale(1.1)" fill="{plum}"/></g>'
+                f'<g class="rock-a"><use href="#{ref}" transform="scale(1.1)" fill="{gold}"/></g><use href="#{ref}" fill="{main}"/>')
+    return (f'<style>.still{{display:none}}.rock-a{{transform:rotate(-7deg)}}.rock-b{{opacity:.6;transform:rotate(12deg)}}'
+            f'@media (prefers-reduced-motion:reduce){{.moving{{display:none}}.still{{display:inline}}}}'
+            f'@media (prefers-reduced-motion:no-preference){{.rock-a{{animation:rock 11s cubic-bezier(.45,0,.55,1) infinite alternate}}'
+            f'.rock-b{{animation:rock2 13s cubic-bezier(.45,0,.55,1) infinite alternate}}}}'
+            f'@keyframes rock{{from{{transform:rotate(-8deg)}}to{{transform:rotate(8deg)}}}}'
+            f'@keyframes rock2{{from{{transform:rotate(14deg)}}to{{transform:rotate(-6deg)}}}}</style>'
+            f'<defs><path id="fm" d="{frames[0]}">{morph}</path><path id="fs" d="{frames[0]}"/></defs>'
+            f'<g transform="translate({cx} {cy}) scale({scale})"><g class="moving">{layers("fm")}</g><g class="still">{layers("fs")}</g></g>')
 
 
 def hero(t):
     W, H = 880, 330
     o = ['<defs><clipPath id="c"><rect width="880" height="330" rx="44"/></clipPath></defs><g clip-path="url(#c)">',
          f'<rect width="{W}" height="{H}" fill="{t["hero_bg"]}"/>',
-         cookie(750, 120, 400, t["hero_shape"]),
-         f'<g transform="translate(750 126)"><g class="pop">{android(t["hero_mark"], t["hero_shape"])}</g></g>',
+         flow(724, 165, 2.95, t["hero_shape"], t["hero_pill"], t["hero_blob"]),
+         f'<g transform="translate(724 164)">{android(t["hero_mark"], t["hero_shape"])}</g>',
          f'<g transform="translate(514 63)"><g class="float"><rect x="-66" y="-29" width="132" height="58" rx="29" fill="{t["hero_pill"]}"/></g></g>',
-         f'<g transform="translate(588 254)"><rect class="morph" x="-42" y="-42" width="84" height="84" rx="42" fill="{t["hero_blob"]}"/></g>']
+         f'<g transform="translate(540 262)"><rect class="morph" x="-42" y="-42" width="84" height="84" rx="42" fill="{t["hero_blob"]}"/></g>']
     if POLISH:
         o.append(sparkle(478, 168, 1.25, t["hero_shape"]))
-        o.append(sparkle(512, 292, 0.8, t["hero_pill"], delay=1.2))
+        o.append(sparkle(462, 284, 0.8, t["hero_pill"], delay=1.2))
     pw = FACES["bold"].width(PLACE, 15) + 36
     o.append(f'<rect x="40" y="52" width="{pw:.1f}" height="35" rx="17.5" fill="{t["tag_bg"]}"/>')
     o.append(text(PLACE, 58, 75, 15, "bold", t["tag_fg"]))
@@ -359,19 +406,21 @@ def featured(t, eyebrow, title, desc, tags, ic, role, label):
 
 
 def card(t, title, desc, tags, ic, role):
-    W, H, c = 432, 204, t[role]
-    o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="32"/></clipPath></defs>'
-         f'<rect width="{W}" height="{H}" rx="32" fill="{c["bg"]}"/>',
-         (f'<g clip-path="url(#c)">{cookie(W - 6, H + 2, 170, c["deco"], cls="slow")}</g>'
-          f'<circle cx="{W - 44}" cy="52" r="18" fill="{c["deco"]}"/>' + icon("arrow", W - 53, 43, 18, c["fg"], 2.2)) if POLISH else "",
-         cookie(52, 52, 70, c["ibg"]),
-         f'<g transform="translate(52 52)"><g class="pop">{icon(ic, -13, -13, 26, c["ifg"])}</g></g>',
-         text(title, 92, 60, 23, "bold", c["fg"])]
-    lines = wrap(desc, 15.5, "regular", 350 if POLISH else 380)
+    """A small project card. Three sit in a row, so it is drawn close to the size it is shown at."""
+    W, H, c = 288, 252, t[role]
+    o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="30"/></clipPath></defs>'
+         f'<rect width="{W}" height="{H}" rx="30" fill="{c["bg"]}"/>',
+         (f'<g clip-path="url(#c)">{cookie(W - 4, H + 4, 130, c["deco"], cls="slow")}</g>'
+          f'<circle cx="{W - 40}" cy="42" r="18" fill="{c["deco"]}"/>' + icon("arrow", W - 49, 33, 18, c["fg"], 2.2)) if POLISH else "",
+         cookie(54, 54, 68, c["ibg"]),
+         f'<g transform="translate(54 54)"><g class="pop">{icon(ic, -13, -13, 26, c["ifg"])}</g></g>',
+         text(title, 22, 122, 21, "bold", c["fg"])]
+    lines = wrap(desc, 15, "regular", W - 44)
     assert len(lines) <= 3, f"description too long for a card: {title}"
+    assert FACES["bold"].width(title, 21) <= W - 44, f"title too long for a card: {title}"
     for i, line in enumerate(lines):
-        o.append(text(line, 26, 110 + i * 23, 15.5, "regular", c["sub"]))
-    o.append(text(tags, 26, H - 26, 14, "bold", c["fg"]))
+        o.append(text(line, 22, 149 + i * 21, 15, "regular", c["sub"]))
+    o.append(text(tags, 22, H - 22, 13.5, "bold", c["fg"]))
     return svg(W, H, f"{title}. {desc} {tags}.", "".join(o))
 
 
@@ -427,8 +476,9 @@ def readme():
     for f, _, title, desc, _, _, link, _, _ in FEATURED:
         out += [f'<a href="{link}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "100%" + chr(34))}</a>', ""]
     out.append('<p align="center">')
+    # A width in pixels gives three in a row on a computer and one per row on a phone.
     for f, title, desc, _, _, r in CARDS:
-        out.append(f'  <a href="{repo(r)}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "49%" + chr(34))}</a>')
+        out.append(f'  <a href="{repo(r)}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "272" + chr(34))}</a>')
     out += ["</p>", "", head("Contributions"), "",
             '<picture><source media="(prefers-color-scheme: dark)" '
             f'srcset="https://raw.githubusercontent.com/{USER}/{USER}/output/snake-dark.svg" />'
@@ -452,7 +502,7 @@ def main():
         for f, eyebrow, title, desc, tags, ic, _, role, label in FEATURED:
             files[f] = featured(t, eyebrow, title, desc, tags, ic, role, label)
         for i, (f, title, desc, tags, ic, _) in enumerate(CARDS):
-            files[f] = card(t, title, desc, tags, ic, "rose" if i % 4 in (0, 3) else "amber")
+            files[f] = card(t, title, desc, tags, ic, "amber" if i % 2 else "rose")
         for f, label, ic, style, _ in BUTTONS:
             files[f] = button(t, label, ic, style)
         for title in ("Toolkit", "Projects", "Contributions", "Get in touch") if POLISH else ():

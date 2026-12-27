@@ -11,6 +11,7 @@ https://github.com/google/fonts/tree/main/ofl/googlesansflex
 To change a project, a chip or a colour, edit the data below and run it again.
 """
 import io
+import json
 import os
 import sys
 
@@ -21,6 +22,9 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Extra decoration: chip logos, styled headings, banner sparkles, card shapes and arrows.
+# Off by default; run with POLISH=1 to build with it.
+POLISH = os.environ.get("POLISH") == "1"
 USER = "likhsout"
 
 # ───────────────────────────── content ─────────────────────────────
@@ -65,9 +69,10 @@ CARDS = [
     ("card-2fa", "Buffer Authenticator",
      "Offline, zero-knowledge 2FA codes encrypted locally with WebCrypto.",
      "TypeScript · WebCrypto", "shield", "buffer-authenticator"),
-    ("card-browser", "Lightweight Browser",
-     "Tiny privacy-first Android browser with zero telemetry.",
-     "Kotlin · Compose", "globe", "lightweight_browser"),
+    # A public fork of aanneion/feather_browser, so the repo page credits the original.
+    ("card-feather", "Feather Browser",
+     "A 1.3 MB privacy-first Android browser with isolated profiles and ad blocking.",
+     "Built with aanneion · Kotlin", "feather", "feather_browser"),
     ("card-retailsync", "RetailSync",
      "Centralized super-shop warehouse management for modern trade.",
      "Web app", "box", "retailsync"),
@@ -77,6 +82,9 @@ CARDS = [
     ("card-diu", "DIU Routine Scrapper",
      "Turns multi-sheet campus routine spreadsheets into structured, filterable JSON.",
      "Python · Pandas", "table", "DIU_Routine_Scrapper"),
+    ("card-portfolio-maker", "Portfolio Maker",
+     "Zero-dependency developer portfolio template with no build step.",
+     "HTML · CSS · JavaScript", "site", "Portfolio-Maker"),
 ]
 
 # file, label, icon, style, link
@@ -92,25 +100,27 @@ BUTTONS = [
 LIGHT = dict(
     hero_bg="#FFDADB", hero_fg="#40000C", hero_sub="#5C1A24", hero_shape="#A8243B", hero_mark="#FFFFFF",
     hero_pill="#FFC94D", hero_blob="#5B2A4E", tag_bg="#A8243B", tag_fg="#FFFFFF",
-    label="#6B5557", chip_bg="#FFFFFF", chip_fg="#22191A", chip_line="#D8C2C3",
-    primary=dict(bg="#A8243B", fg="#FFFFFF", sub="#FFDADB", shape="#FFC94D", icon="#4A1320",
+    label="#6B5557", chip_bg="#FFFFFF", chip_fg="#22191A", chip_line="#D8C2C3", chip_logo="#A8243B",
+    primary=dict(bg="#A8243B", deco="#B4314A", fg="#FFFFFF", sub="#FFDADB", shape="#FFC94D", icon="#4A1320",
                  btn_bg="#FFFFFF", btn_fg="#8C1D2F", chip_bg="#8C1D2F", chip_fg="#FFFFFF"),
-    plum=dict(bg="#5B2A4E", fg="#FFFFFF", sub="#F6D9EC", shape="#FFB3B6", icon="#4A1320",
+    plum=dict(bg="#5B2A4E", deco="#69365C", fg="#FFFFFF", sub="#F6D9EC", shape="#FFB3B6", icon="#4A1320",
               btn_bg="#FFFFFF", btn_fg="#5B2A4E", chip_bg="#47203D", chip_fg="#FFFFFF"),
-    rose=dict(bg="#FFE9E8", fg="#22191A", sub="#534345", ibg="#A8243B", ifg="#FFFFFF"),
-    amber=dict(bg="#FFF1CC", fg="#241A00", sub="#4F4530", ibg="#5B2A4E", ifg="#FFFFFF"),
+    rose=dict(bg="#FFE9E8", fg="#22191A", sub="#534345", ibg="#A8243B", ifg="#FFFFFF", deco="#FFD9D8"),
+    amber=dict(bg="#FFF1CC", fg="#241A00", sub="#4F4530", ibg="#5B2A4E", ifg="#FFFFFF", deco="#FFE6A6"),
+    head_fg="#22191A", head_mark="#A8243B",
     filled=("#A8243B", "#FFFFFF", None), tonal=("#FFDADB", "#40000C", None), outlined=("none", "#22191A", "#857374"),
 )
 DARK = dict(
     hero_bg="#5C1A24", hero_fg="#FFFFFF", hero_sub="#FFDADB", hero_shape="#FFB3B6", hero_mark="#680018",
     hero_pill="#FFC94D", hero_blob="#E7B4DA", tag_bg="#FFB3B6", tag_fg="#680018",
-    label="#D8C2C3", chip_bg="#2B2122", chip_fg="#F1DEDF", chip_line="#5E4B4D",
-    primary=dict(bg="#8C1D2F", fg="#FFFFFF", sub="#FFDADB", shape="#FFC94D", icon="#4A1320",
+    label="#D8C2C3", chip_bg="#2B2122", chip_fg="#F1DEDF", chip_line="#5E4B4D", chip_logo="#FFB3B6",
+    primary=dict(bg="#8C1D2F", deco="#9A2A3D", fg="#FFFFFF", sub="#FFDADB", shape="#FFC94D", icon="#4A1320",
                  btn_bg="#FFDADB", btn_fg="#680018", chip_bg="#6E1525", chip_fg="#FFFFFF"),
-    plum=dict(bg="#4A2440", fg="#FFFFFF", sub="#F6D9EC", shape="#FFB3B6", icon="#4A1320",
+    plum=dict(bg="#4A2440", deco="#58304D", fg="#FFFFFF", sub="#F6D9EC", shape="#FFB3B6", icon="#4A1320",
               btn_bg="#F6D9EC", btn_fg="#3A1730", chip_bg="#3A1B32", chip_fg="#FFFFFF"),
-    rose=dict(bg="#2E2223", fg="#F1DEDF", sub="#D8C2C3", ibg="#FFB3B6", ifg="#680018"),
-    amber=dict(bg="#2C2618", fg="#F3E6C8", sub="#D6C7A8", ibg="#FFC94D", ifg="#3D2E00"),
+    rose=dict(bg="#2E2223", fg="#F1DEDF", sub="#D8C2C3", ibg="#FFB3B6", ifg="#680018", deco="#3A2B2C"),
+    amber=dict(bg="#2C2618", fg="#F3E6C8", sub="#D6C7A8", ibg="#FFC94D", ifg="#3D2E00", deco="#3A3220"),
+    head_fg="#F1DEDF", head_mark="#FFB3B6",
     filled=("#FFB3B6", "#680018", None), tonal=("#5C1A24", "#FFDADB", None), outlined=("none", "#F1DEDF", "#A08C8D"),
 )
 
@@ -200,7 +210,10 @@ MOTION = """<style>
 .float{animation:float 5s ease-in-out infinite}
 .pop{animation:pop 3.2s cubic-bezier(.34,1.56,.64,1) infinite}
 .morph{animation:morph 7s ease-in-out infinite}
+.twinkle{animation:twinkle 2.8s ease-in-out infinite}
+.slow{animation:spin 60s linear infinite}
 }
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.55) rotate(45deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{50%{transform:translateY(-14px)}}
 @keyframes pop{50%{transform:scale(1.12)}}
@@ -221,6 +234,7 @@ def cookie(cx, cy, size, color, n=12, cls="spin"):
 ICONS = {
     "music": '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "feather": '<path d="M20.200 3.800a5.500 5.500 0 00-7.800 0L5 11.200V19h7.800l7.400-7.400a5.500 5.500 0 000-7.800zM16 8L3 21M17 15H9"/>',
     "table": '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18M9 4v16"/>',
     "image": '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',
     "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
@@ -244,12 +258,23 @@ def icon(name, x, y, size, color, width=2.0):
             f'stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
 
 
-def chip(label, x, y, bg, fg, line=None, size=15, h=36, pad=18):
-    w = FACES["semi"].width(label, size) + pad * 2
+# Logos for the toolkit chips: 24 x 24 paths from Simple Icons (CC0), keyed by chip label.
+with open(os.path.join(REPO, "tools", "brand-icons.json"), encoding="utf-8") as _fh:
+    BRAND = json.load(_fh)
+
+
+def chip(label, x, y, bg, fg, line=None, size=15, h=36, pad=18, logo=None):
+    """A chip. logo is a colour: when given and the label has a logo, it is drawn before the text."""
+    mark = 16 if logo and label in BRAND else 0
+    lead = pad - 4 if mark else pad
+    w = lead + (mark + 8 if mark else 0) + FACES["semi"].width(label, size) + pad
     stroke = f' stroke="{line}" stroke-width="1.5"' if line else ""
     inset = 0.75 if line else 0
-    return (f'<rect x="{x + inset:.2f}" y="{y + inset}" width="{w - 2 * inset:.2f}" height="{h - 2 * inset}" rx="12" fill="{bg}"{stroke}/>'
-            + text(label, x + pad, y + h / 2 + size * 0.36, size, "semi", fg)), w
+    o = f'<rect x="{x + inset:.2f}" y="{y + inset}" width="{w - 2 * inset:.2f}" height="{h - 2 * inset}" rx="12" fill="{bg}"{stroke}/>'
+    if mark:
+        o += (f'<path fill="{logo}" transform="translate({x + lead:.2f} {y + (h - mark) / 2}) scale({mark / 24:.4f})" '
+              f'd="{BRAND[label]}"/>')
+    return o + text(label, x + lead + (mark + 8 if mark else 0), y + h / 2 + size * 0.36, size, "semi", fg), w
 
 
 def svg(w, h, title, body, motion=True):
@@ -268,6 +293,9 @@ def hero(t):
          f'<g transform="translate(750 122)"><g class="pop">{text(INITIALS, 0, 27, 76, "display", t["hero_mark"], "middle", -0.03)}</g></g>',
          f'<g transform="translate(514 63)"><g class="float"><rect x="-66" y="-29" width="132" height="58" rx="29" fill="{t["hero_pill"]}"/></g></g>',
          f'<g transform="translate(588 254)"><rect class="morph" x="-42" y="-42" width="84" height="84" rx="42" fill="{t["hero_blob"]}"/></g>']
+    if POLISH:
+        o.append(sparkle(478, 168, 1.25, t["hero_shape"]))
+        o.append(sparkle(512, 292, 0.8, t["hero_pill"], delay=1.2))
     pw = FACES["bold"].width(PLACE, 15) + 36
     o.append(f'<rect x="40" y="52" width="{pw:.1f}" height="35" rx="17.5" fill="{t["tag_bg"]}"/>')
     o.append(text(PLACE, 58, 75, 15, "bold", t["tag_fg"]))
@@ -286,10 +314,11 @@ def toolkit(t):
         o.append(text(group.upper(), 0, y + 23, 13, "bold", t["label"], track=0.08))
         x = x0
         for item in items:
-            piece, w = chip(item, x, y, t["chip_bg"], t["chip_fg"], t["chip_line"])
+            logo = t["chip_logo"] if POLISH else None
+            piece, w = chip(item, x, y, t["chip_bg"], t["chip_fg"], t["chip_line"], logo=logo)
             if x + w > W:
                 x, y = x0, y + h + gap
-                piece, w = chip(item, x, y, t["chip_bg"], t["chip_fg"], t["chip_line"])
+                piece, w = chip(item, x, y, t["chip_bg"], t["chip_fg"], t["chip_line"], logo=logo)
             o.append(piece)
             x += w + gap
         y += h + row_gap
@@ -301,7 +330,9 @@ def featured(t, eyebrow, title, desc, tags, ic, role, label):
     W, c = 880, t[role]
     lines = wrap(desc, 17, "regular", 640)
     H = 222 + (len(lines) - 1) * 25  # a second line of description makes the card taller
-    o = [f'<rect width="{W}" height="{H}" rx="40" fill="{c["bg"]}"/>',
+    o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="40"/></clipPath></defs>'
+         f'<rect width="{W}" height="{H}" rx="40" fill="{c["bg"]}"/>',
+         f'<g clip-path="url(#c)">{cookie(W - 30, 6, 300, c["deco"], cls="slow")}</g>' if POLISH else "",
          cookie(107, H / 2, 150, c["shape"]),
          f'<g transform="translate(107 {H / 2})"><g class="pop">{icon(ic, -28, -28, 56, c["icon"])}</g></g>',
          text(eyebrow.upper(), 206, 50, 14, "bold", c["sub"], track=0.08),
@@ -323,16 +354,33 @@ def featured(t, eyebrow, title, desc, tags, ic, role, label):
 
 def card(t, title, desc, tags, ic, role):
     W, H, c = 432, 204, t[role]
-    o = [f'<rect width="{W}" height="{H}" rx="32" fill="{c["bg"]}"/>',
+    o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="32"/></clipPath></defs>'
+         f'<rect width="{W}" height="{H}" rx="32" fill="{c["bg"]}"/>',
+         (f'<g clip-path="url(#c)">{cookie(W - 6, H + 2, 170, c["deco"], cls="")}</g>'
+          f'<circle cx="{W - 44}" cy="52" r="18" fill="{c["deco"]}"/>' + icon("arrow", W - 53, 43, 18, c["fg"], 2.2)) if POLISH else "",
          f'<rect x="26" y="26" width="52" height="52" rx="18" fill="{c["ibg"]}"/>',
          icon(ic, 39, 39, 26, c["ifg"]),
          text(title, 92, 60, 23, "bold", c["fg"])]
-    lines = wrap(desc, 15.5, "regular", 380)
+    lines = wrap(desc, 15.5, "regular", 350 if POLISH else 380)
     assert len(lines) <= 3, f"description too long for a card: {title}"
     for i, line in enumerate(lines):
         o.append(text(line, 26, 110 + i * 23, 15.5, "regular", c["sub"]))
     o.append(text(tags, 26, H - 26, 14, "bold", c["fg"]))
     return svg(W, H, f"{title}. {desc} {tags}.", "".join(o), motion=False)
+
+
+def sparkle(cx, cy, k, color, delay=0.0):
+    """A four-point Material sparkle that twinkles in place."""
+    d = "M0-12C2-3 3-2 12 0 3 2 2 3 0 12-2 3-3 2-12 0-3-2-2-3 0-12Z"
+    return (f'<g transform="translate({cx} {cy}) scale({k})"><path class="twinkle" style="animation-delay:{delay}s" '
+            f'fill="{color}" d="{d}"/></g>')
+
+
+def heading(t, title):
+    """A section heading in the display face, so headings match the cards."""
+    w = 46 + FACES["display"].width(title, 30, -0.01)
+    o = cookie(16, 22, 32, t["head_mark"]) + text(title, 42, 33, 30, "display", t["head_fg"], track=-0.01)
+    return svg(round(w + 2), 44, title, o)
 
 
 def button(t, label, ic, style):
@@ -354,6 +402,12 @@ def pic(name, alt, attrs):
             f'<img src="./assets/light/{name}.svg" alt="{alt}" {attrs} /></picture>')
 
 
+def head(title):
+    if not POLISH:
+        return "## " + title
+    return f'<h2>{pic("head-" + title.lower().replace(" ", "-"), title, chr(104) + "eight=" + chr(34) + "36" + chr(34))}</h2>'
+
+
 def readme():
     repo = lambda r: f"https://github.com/{USER}/{r}"
     out = ["<!-- Images are generated by tools/build.py. Edit the data there, then run it. -->", "",
@@ -361,20 +415,20 @@ def readme():
            "I'm Likhon, a developer in Dhaka. I build Android apps, Flutter tools, browser extensions and "
            "small automations, and I keep them offline-first and private wherever I can. "
            f"Right now I'm working on [Google Photonest]({repo('google-photonest')}), a patch bundle for the Google Photos Android app.", "",
-           "## Toolkit", "",
+           head("Toolkit"), "",
            pic("toolkit", "Toolkit: " + "; ".join(f"{g}: {', '.join(i)}" for g, i in TOOLKIT), 'width="100%"'), "",
-           "## Projects", ""]
+           head("Projects"), ""]
     for f, _, title, desc, _, _, link, _, _ in FEATURED:
         out += [f'<a href="{link}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "100%" + chr(34))}</a>', ""]
     out.append('<p align="center">')
     for f, title, desc, _, _, r in CARDS:
         out.append(f'  <a href="{repo(r)}">{pic(f, f"{title}: {desc}", chr(119) + "idth=" + chr(34) + "49%" + chr(34))}</a>')
-    out += ["</p>", "", "## Contributions", "",
+    out += ["</p>", "", head("Contributions"), "",
             '<picture><source media="(prefers-color-scheme: dark)" '
             f'srcset="https://raw.githubusercontent.com/{USER}/{USER}/output/snake-dark.svg" />'
             f'<img src="https://raw.githubusercontent.com/{USER}/{USER}/output/snake-light.svg" '
             'alt="Animation of a snake eating my GitHub contribution graph" width="100%" /></picture>', "",
-            "## Get in touch", "", "<p>"]
+            head("Get in touch"), "", "<p>"]
     for f, label, _, _, href in BUTTONS:
         out.append(f'  <a href="{href}">{pic(f, label, chr(104) + "eight=" + chr(34) + "48" + chr(34))}</a>')
     out += ["</p>", ""]
@@ -395,6 +449,8 @@ def main():
             files[f] = card(t, title, desc, tags, ic, "rose" if i % 4 in (0, 3) else "amber")
         for f, label, ic, style, _ in BUTTONS:
             files[f] = button(t, label, ic, style)
+        for title in ("Toolkit", "Projects", "Contributions", "Get in touch") if POLISH else ():
+            files["head-" + title.lower().replace(" ", "-")] = heading(t, title)
         for name, data in files.items():
             with open(os.path.join(d, name + ".svg"), "w", encoding="utf-8") as fh:
                 fh.write(data)

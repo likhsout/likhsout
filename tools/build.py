@@ -59,7 +59,7 @@ CARDS = [
      "Flutter · Dart", "music", "resonance"),
     ("card-rvx", "Likhsout RVX Patches",
      "Morphe-compatible YouTube and YouTube Music patches with MicroG support.",
-     "Kotlin · Java", "layers", "likhsout-rvx-patches"),
+     "Java · Kotlin", "layers", "likhsout-rvx-patches"),
     ("card-watcher", "Watcher",
      "Personal movie and series tracker with cloud backup.",
      "Flutter · Dart", "film", "watcher"),
@@ -71,7 +71,7 @@ CARDS = [
      "TypeScript · WebCrypto", "shield", "buffer-authenticator"),
     # A public fork of aanneion/feather_browser, so the repo page credits the original.
     ("card-feather", "Feather Browser",
-     "A 1.3 MB privacy-first Android browser with isolated profiles and ad blocking.",
+     "An under-2 MB privacy-first Android browser with isolated profiles and ad blocking.",
      "Built with aanneion · Kotlin", "feather", "feather_browser"),
     ("card-retailsync", "RetailSync",
      "Centralized super-shop warehouse management for modern trade.",
